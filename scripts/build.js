@@ -21,9 +21,17 @@ const umdCode = fs.readFileSync(path.join(distDir, 'table.js'), 'utf8');
 terser.minify(umdCode, {
     compress: { drop_console: false },
     mangle: true,
-    output: { comments: /^!|@license|@goadminuiux/ }
+    output: { comments: /^!|@license|@goadminuiux/ },
+    sourceMap: {
+        filename: 'table.min.js',
+        url: 'table.min.js.map'
+    }
 }).then(minified => {
     fs.writeFileSync(path.join(distDir, 'table.min.js'), minified.code);
+    if (minified.map) {
+        fs.writeFileSync(path.join(distDir, 'table.min.js.map'), minified.map);
+        console.log('✔ Built dist/table.min.js.map (' + minified.map.length + ' bytes)');
+    }
     console.log('✔ Built dist/table.min.js (' + minified.code.length + ' bytes)');
     console.log('✔ All builds generated successfully in dist/');
 }).catch(err => {

@@ -3,7 +3,10 @@
 > Advanced, zero-dependency declarative dynamic JSON, static HTML, matrix, pivot summary, and hierarchical tree table management engine with sorting, pagination, search, sticky headers, inline editing, and infinite scrolling.
 
 [![npm version](https://img.shields.io/npm/v/@goadminuiux/table.svg?style=flat-square)](https://www.npmjs.com/package/@goadminuiux/table)
+[![Socket Badge](https://badge.socket.dev/npm/package/@goadminuiux/table/1.0.0)](https://badge.socket.dev/npm/package/@goadminuiux/table/1.0.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
+
+🔗 **Live Demo & Interactive Preview:** [https://adminuiux.com/plugin-preview/dynamic-table-engine-plugin-preview.html](https://adminuiux.com/plugin-preview/dynamic-table-engine-plugin-preview.html)
 
 ---
 
