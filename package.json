@@ -1,0 +1,55 @@
+{
+  "name": "@goadminuiux/table",
+  "version": "1.0.0",
+  "description": "Advanced, zero-dependency declarative dynamic JSON, static HTML, matrix, pivot summary, and hierarchical tree table management engine with sorting, pagination, search, sticky headers, inline editing, and infinite scrolling.",
+  "main": "dist/table.js",
+  "module": "dist/table.esm.js",
+  "browser": "dist/table.min.js",
+  "unpkg": "dist/table.min.js",
+  "jsdelivr": "dist/table.min.js",
+  "exports": {
+    ".": {
+      "import": "./dist/table.esm.js",
+      "require": "./dist/table.js",
+      "default": "./dist/table.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node test/table.test.js",
+    "build": "node scripts/build.js"
+  },
+  "keywords": [
+    "table",
+    "datatable",
+    "tree-table",
+    "matrix-table",
+    "pivot-table",
+    "infinite-scroll",
+    "editable-table",
+    "vanilla-js",
+    "zero-dependencies",
+    "adminuiux",
+    "bootstrap-5"
+  ],
+  "author": "adminuiux.com",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adminuiux/table.git"
+  },
+  "bugs": {
+    "url": "https://github.com/adminuiux/table/issues"
+  },
+  "homepage": "https://adminuiux.com",
+  "publishConfig": {
+    "access": "public"
+  }
+}
