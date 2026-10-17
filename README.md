@@ -10,6 +10,10 @@
 
 ---
 
+![Dynamic Table Engine Preview](dynamic-table.png)
+
+---
+
 ## ✨ Features
 
 - ⚡ **Zero Dependencies**: Pure vanilla JavaScript and native DOM APIs.
@@ -22,7 +26,8 @@
 - 🔀 **Multi-Type Sorting**: Natural collation supporting numeric, currency ($/€/£), date (ISO, timestamps), and alphabetical strings.
 - 📄 **Smart Pagination**: Windowed pagination with smart ellipsis, circular avatar buttons, and record count indicators.
 - ✏️ **Inline Cell Editing**: Interactive live editing supporting text inputs, select dropdowns, date pickers, and file uploads.
-- 📌 **Sticky Elements**: Freeze header rows (`sticky-table`) and lock leading/trailing columns (`sticky-column`).
+- 📌 **Sticky Elements**: Freeze header rows (`sticky-table` / `data-sticky-header="true"`) and lock leading/trailing columns (`data-sticky-column="0,1"`).
+- 🏷️ **Value Formatting**: Prefix, suffix, composite grouping, conditional badges, and progress bar columns.
 - 🔄 **Infinite Scroll**: Automated continuous scroll with customizable loading and end-of-list placeholders.
 - 🌐 **Server-Side Mode**: Offload pagination, search, and sorting to backend REST APIs.
 
@@ -55,6 +60,8 @@ npm install @goadminuiux/table
        data-source="../../assets/data/data.json"
        data-page-length="10"
        data-sorting="true"
+       data-sticky-header="true"
+       data-sticky-column="0,1"
        data-pagination="#table-pagination"
        data-number-records="#table-records"
        data-filter-search="#table-search">
@@ -74,6 +81,11 @@ const table = new AdminUIUXTable('#my-table', {
     jsonSource: '/api/users',
     pageLength: 25,
     sorting: true,
+    stickyHeader: true,
+    stickyColumn: [0, 1],
+    prefix: { '0': '#', '16': '$' },
+    suffix: { '14': ' / 5.0', '16': ' /mo' },
+    progress: { '13': { class: 'bg-primary', height: '6px', showText: true } },
     calculateTotals: true,
     editable: {
         status: 'select:(Active, Inactive, Pending)',
@@ -101,11 +113,17 @@ const table = new AdminUIUXTable('#my-table', {
 | `jsonSource` | `String` | `null` | URL or path to remote JSON dataset. |
 | `data` | `Array` | `null` | In-memory JavaScript array of row objects. |
 | `pageLength` | `Number` | `10` | Number of rows displayed per page. |
-| `sorting` | `Boolean \| Array` | `null` | Enable sorting globally or on specific column indices. |
+| `sorting` | `Boolean \| Array` | `null` | Enable sorting globally (`"all"` / `true`) or on specific column indices. |
 | `filterSearch` | `String` | `null` | Selector for global search input element. |
 | `pagination` | `String` | `null` | Selector for pagination container element. |
 | `numberRecords` | `String` | `null` | Selector for "Showing X to Y of Z" text element. |
-| `stickyHeader` | `Boolean` | `false` | Fixes table header to the top during page scroll. |
+| `stickyHeader` | `Boolean` | `false` | Fixes table header to the top during vertical scroll (`data-sticky-header="true"`). |
+| `stickyColumn` | `String \| Array` | `null` | Locks leading or trailing columns horizontally during scroll (e.g. `[0, 1]`). |
+| `prefix` | `Object` | `null` | Dictionary prepending characters, currency, or icons to column values (e.g. `{'0': '#', '16': '$'}`). |
+| `suffix` | `Object` | `null` | Dictionary appending units, metrics, or scales to column values (e.g. `{'14': ' / 5.0', '16': ' /mo'}`). |
+| `progress` | `Object` | `null` | Renders embedded progress bars with custom classes, height, or range thresholds. |
+| `columnWidth` | `Object` | `null` | Dictionary mapping column indices to explicit pixel or percentage widths. |
+| `link` | `Object` | `null` | Wraps cell content in hyperlinks, modal triggers (`modal:id`), or drawers (`offcanvas:id`). |
 | `infiniteScroll` | `Boolean` | `false` | Appends rows on scroll rather than paginating. |
 | `editable` | `Object` | `null` | Configuration for inline editable columns and input types. |
 | `calculateTotals` | `Boolean` | `false` | Computes column numeric sums in table footer. |
