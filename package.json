@@ -24,7 +24,8 @@
   ],
   "scripts": {
     "test": "node test/table.test.js",
-    "build": "node scripts/build.js"
+    "build": "node scripts/build.js",
+    "version:sync": "node scripts/sync-version.js"
   },
   "keywords": [
     "table",
