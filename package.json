@@ -1,5 +1,5 @@
 {
-  "name": "@goadminuiux/table",
+  "name": "@adminuiux/table",
   "version": "1.0.0",
   "description": "Advanced, zero-dependency declarative dynamic JSON, static HTML, matrix, pivot summary, and hierarchical tree table management engine with sorting, pagination, search, sticky headers, inline editing, and infinite scrolling.",
   "main": "dist/table.js",
@@ -49,7 +49,7 @@
   "bugs": {
     "url": "https://github.com/adminuiux/table/issues"
   },
-  "homepage": "https://adminuiux.com",
+  "homepage": "https://adminuiux.com/plugin-preview/dynamic-table-engine-plugin-preview.html",
   "publishConfig": {
     "access": "public"
   }

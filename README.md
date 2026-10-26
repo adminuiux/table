@@ -1,4 +1,4 @@
-# @goadminuiux/table
+# @adminuiux/table
 
 <p align="center">
   <img src="dynamic-table-engine.png" alt="AdminUIUX best dynamic table engine JS" width="100%">
@@ -6,7 +6,7 @@
 
 > Advanced, zero-dependency declarative dynamic JSON, static HTML, matrix, pivot summary, and hierarchical tree table management engine with sorting, pagination, search, sticky headers, inline editing, and infinite scrolling.
 
-[![npm version](https://img.shields.io/npm/v/@goadminuiux/table.svg?style=flat-square)](https://www.npmjs.com/package/@goadminuiux/table)
+[![npm version](https://img.shields.io/npm/v/@adminuiux/table.svg?style=flat-square)](https://www.npmjs.com/package/@adminuiux/table)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 
 🔗 **Live Demo & Interactive Preview:** [https://adminuiux.com/plugin-preview/dynamic-table-engine-plugin-preview.html](https://adminuiux.com/plugin-preview/dynamic-table-engine-plugin-preview.html)
@@ -41,17 +41,17 @@
 ### NPM
 
 ```bash
-npm install @goadminuiux/table
+npm install @adminuiux/table
 ```
 
 ### CDN
 
 ```html
 <!-- jsDelivr -->
-<script src="https://cdn.jsdelivr.net/npm/@goadminuiux/table/dist/table.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@adminuiux/table/dist/table.min.js"></script>
 
 <!-- unpkg -->
-<script src="https://unpkg.com/@goadminuiux/table/dist/table.min.js"></script>
+<script src="https://unpkg.com/@adminuiux/table/dist/table.min.js"></script>
 ```
 
 ---
@@ -72,7 +72,7 @@ npm install @goadminuiux/table
 ### 2. Programmatic JavaScript Initialization
 
 ```javascript
-import { AdminUIUXTable } from "@goadminuiux/table";
+import { AdminUIUXTable } from "@adminuiux/table";
 
 const table = new AdminUIUXTable("#my-table", {
     jsonSource: "/api/users",
@@ -97,7 +97,7 @@ const table = new AdminUIUXTable("#my-table", {
 <table class="table tree-table" data-tree-table data-source="/api/categories"></table>
 
 <script>
-    import { AdminUIUXTreeTable } from "@goadminuiux/table";
+    import { AdminUIUXTreeTable } from "@adminuiux/table";
     AdminUIUXTreeTable.init();
 </script>
 ```

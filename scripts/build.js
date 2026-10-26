@@ -1,5 +1,5 @@
 /**
- * Build Script for @goadminuiux/table
+ * Build Script for @adminuiux/table
  */
 
 'use strict';
@@ -21,7 +21,7 @@ const umdCode = fs.readFileSync(path.join(distDir, 'table.js'), 'utf8');
 terser.minify(umdCode, {
     compress: { drop_console: false },
     mangle: true,
-    output: { comments: /^!|@license|@goadminuiux/ },
+    output: { comments: /^!|@license|@adminuiux/ },
     sourceMap: {
         filename: 'table.min.js',
         url: 'table.min.js.map'

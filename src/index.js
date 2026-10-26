@@ -1,5 +1,5 @@
 /**
- * Entry point for @goadminuiux/table
+ * Entry point for @adminuiux/table
  */
 
 'use strict';

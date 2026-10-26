@@ -1,5 +1,5 @@
 /**
- * Unit Tests for @goadminuiux/table
+ * Unit Tests for @adminuiux/table
  */
 
 const assert = require('assert');
@@ -13,7 +13,7 @@ const {
     setupStaticHTMLTable
 } = tableModule;
 
-console.log('Testing @goadminuiux/table...');
+console.log('Testing @adminuiux/table...');
 
 // Test 1: Exports verification
 assert.strictEqual(typeof AdminUIUXTable, 'function', 'AdminUIUXTable should be a constructor');
@@ -37,4 +37,4 @@ assert.strictEqual(typeof AdminUIUXMatrixTable.init, 'function', 'AdminUIUXMatri
 assert.strictEqual(typeof AdminUIUXTreeTable.init, 'function', 'AdminUIUXTreeTable.init should be a function');
 console.log('✔ Static helper methods passed');
 
-console.log('🎉 All @goadminuiux/table tests passed successfully!');
+console.log('🎉 All @adminuiux/table tests passed successfully!');
