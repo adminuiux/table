@@ -15,6 +15,20 @@ if (!fs.existsSync(distDir)) {
     fs.mkdirSync(distDir, { recursive: true });
 }
 
+// Copy TypeScript definitions
+const dtsSrc = path.join(rootDir, 'src', 'table.d.ts');
+if (fs.existsSync(dtsSrc)) {
+    fs.copyFileSync(dtsSrc, path.join(distDir, 'table.d.ts'));
+    console.log('✔ Copied dist/table.d.ts');
+}
+
+// Copy src/index.js to dist/index.js
+const indexSrc = path.join(rootDir, 'src', 'index.js');
+if (fs.existsSync(indexSrc)) {
+    fs.copyFileSync(indexSrc, path.join(distDir, 'index.js'));
+    console.log('✔ Copied dist/index.js');
+}
+
 // Read dist/table.js and generate dist/table.min.js
 const umdCode = fs.readFileSync(path.join(distDir, 'table.js'), 'utf8');
 

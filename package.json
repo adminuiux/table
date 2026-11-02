@@ -5,10 +5,12 @@
   "main": "dist/table.js",
   "module": "dist/table.esm.js",
   "browser": "dist/table.min.js",
+  "types": "dist/table.d.ts",
   "unpkg": "dist/table.min.js",
   "jsdelivr": "dist/table.min.js",
   "exports": {
     ".": {
+      "types": "./dist/table.d.ts",
       "import": "./dist/table.esm.js",
       "require": "./dist/table.js",
       "default": "./dist/table.js"
