@@ -69,7 +69,7 @@ const TREE_DEFAULTS = {
 
 /**
  * Universal key-value config parser supporting standard JSON and relaxed dictionary syntax:
- * e.g. "{'0': 'text-primary', '1,6': 'fw-semibold'}" or "{0: badge bg-success}"
+ * e.g. "{'0': 'fg-primary', '1,6': 'fw-semibold'}" or "{0: badge bg-success}"
  */
 function parseConfigMap(attrString, allowComplex = true) {
     if (!attrString) return {};
@@ -253,7 +253,7 @@ function renderPaginationUIComponent({
 
     pageItems.forEach(item => {
         if (item.type === 'ellipsis') {
-            html += `<li class="page-item disabled"><a class="page-link avatar rounded-circle border-0 text-secondary" href="javascript:void(0)" tabindex="-1" style="pointer-events: none; opacity: 0.65;">...</a></li>`;
+            html += `<li class="page-item disabled"><a class="page-link avatar rounded-circle border-0 fg-secondary" href="javascript:void(0)" tabindex="-1" style="pointer-events: none; opacity: 0.65;">...</a></li>`;
         } else {
             const active = item.page === currentPage ? 'active' : '';
             html += `<li class="page-item ${active}"><a class="page-link avatar rounded-circle" href="javascript:void(0)" data-page="${item.page}">${item.page}</a></li>`;
@@ -358,7 +358,7 @@ function renderProgressBar(val, progressConfig, itemKeyAttr = '') {
             <div class="progress flex-grow-1" style="height: ${height};">
                 <div class="progress-bar ${barClass}" role="progressbar" style="width: ${num}%" aria-valuenow="${num}" aria-valuemin="0" aria-valuemax="100"></div>
             </div>
-            ${showText ? `<span class="small text-secondary">${num}%</span>` : ''}
+            ${showText ? `<span class="small fg-secondary">${num}%</span>` : ''}
         </div>`;
 }
 
@@ -381,11 +381,11 @@ function populateContainerFields(container, data) {
             el.textContent = val;
             const valLower = String(val).toLowerCase();
             if (valLower.includes('active') || valLower.includes('success') || valLower.includes('complete')) {
-                el.className = 'badge text-bg-success light rounded-pill';
+                el.className = 'badge theme-success light rounded-pill';
             } else if (valLower.includes('pending') || valLower.includes('warn') || valLower.includes('sched')) {
-                el.className = 'badge text-bg-warning light rounded-pill';
+                el.className = 'badge theme-warning light rounded-pill';
             } else if (valLower.includes('inactive') || valLower.includes('danger')) {
-                el.className = 'badge text-bg-danger light rounded-pill';
+                el.className = 'badge theme-danger light rounded-pill';
             }
         } else {
             el.textContent = val;
@@ -408,12 +408,12 @@ function wrapWithLink(innerContent, linkSpec, item, allKeys = []) {
 
     if (specStr.startsWith('modal:') || specStr.startsWith('#modal:')) {
         const modalId = specStr.replace(/^#?modal:/, '').trim();
-        toggleAttr = 'data-bs-toggle="modal"';
+        toggleAttr = 'data-bs-toggle="dialog"';
         bsTargetAttr = `data-bs-target="${modalId.startsWith('#') ? modalId : '#' + modalId}"`;
         rowDataAttr = `data-table-action="modal" data-target-modal="${modalId.replace(/^#/, '')}"`;
     } else if (specStr.startsWith('offcanvas:') || specStr.startsWith('drawer:') || specStr.startsWith('#offcanvas:')) {
         const offcanvasId = specStr.replace(/^#?(offcanvas|drawer):/, '').trim();
-        toggleAttr = 'data-bs-toggle="offcanvas"';
+        toggleAttr = 'data-bs-toggle="drawer"';
         bsTargetAttr = `data-bs-target="${offcanvasId.startsWith('#') ? offcanvasId : '#' + offcanvasId}"`;
         rowDataAttr = `data-table-action="offcanvas" data-target-offcanvas="${offcanvasId.replace(/^#/, '')}"`;
     } else {
@@ -446,7 +446,7 @@ function wrapWithLink(innerContent, linkSpec, item, allKeys = []) {
         }
     }
 
-    return `<a href="${href}" ${targetAttr} ${toggleAttr} ${bsTargetAttr} ${rowDataAttr} class="text-reset text-decoration-none cursor-pointer">${innerContent}</a>`;
+    return `<a href="${href}" ${targetAttr} ${toggleAttr} ${bsTargetAttr} ${rowDataAttr} class="fg-reset text-decoration-none cursor-pointer">${innerContent}</a>`;
 }
 
 function renderCellContent(key, val, item, colIndex, dataIndex, dataClassMap, prefixMap, suffixMap, linkMap, progressMap, allKeys = []) {
@@ -473,7 +473,7 @@ function renderCellContent(key, val, item, colIndex, dataIndex, dataClassMap, pr
         let avatarSize = 'avatar-40';
         const match = String(classSpec).match(/avatar-\d+/);
         if (match) avatarSize = match[0];
-        const avatarHtml = `<div class="avatar ${avatarSize} rounded-circle bg-primary-subtle text-primary border border-2 border-white shadow-sm"${itemKeyAttr}><i class="bi bi-person fs-1"></i></div>`;
+        const avatarHtml = `<div class="avatar ${avatarSize} rounded-circle bg-primary-subtle fg-primary border border-2 border-white shadow-sm"${itemKeyAttr}><i class="bi bi-person fs-xl"></i></div>`;
         return wrapWithLink(avatarHtml, linkSpec, item, allKeys);
     }
 
@@ -522,7 +522,7 @@ function renderEditableField(key, val, item, editableSpec, classSpec, dataIndex)
 
     if (editableSpec.type === 'select') {
         let optionsHtml = editableSpec.options.map(opt => `<option value="${opt}" ${String(opt).toLowerCase() === String(val).toLowerCase() ? 'selected' : ''}>${opt}</option>`).join('');
-        return `<select class="form-select form-select-sm table-edit-input" data-key="${key}"${itemKeyAttr}>${optionsHtml}</select>`;
+        return `<select class="form-control form-control-sm table-edit-input" data-key="${key}"${itemKeyAttr}>${optionsHtml}</select>`;
     }
     if (editableSpec.type === 'date') {
         let dateVal = '';
@@ -548,10 +548,10 @@ function renderEditableField(key, val, item, editableSpec, classSpec, dataIndex)
         const hasImg = val && isImagePath(val);
         const coverClass = hasImg ? 'cover-image' : '';
         const innerContent = hasImg
-            ? `<input type="file" accept="image/*" class="d-none table-edit-file" data-key="${key}"><img src="${val}" alt="Avatar" class="rounded"><i class="bi bi-camera-fill small position-absolute top-50 start-50 translate-middle p-1 rounded avatar avatar-20 bg-light"></i>`
-            : `<input type="file" accept="image/*" class="d-none table-edit-file" data-key="${key}"><i class="bi bi-person fs-1"></i>`;
+            ? `<input type="file" accept="image/*" class="d-none table-edit-file" data-key="${key}"><img src="${val}" alt="Avatar" class="rounded"><i class="bi bi-camera-fill small position-absolute top-50 start-50 translate-middle p-2 rounded avatar avatar-sm bg-light"></i>`
+            : `<input type="file" accept="image/*" class="d-none table-edit-file" data-key="${key}"><i class="bi bi-person fs-xl"></i>`;
         return `
-        <div class="avatar ${avatarSize} rounded-circle bg-primary-subtle text-primary border border-2 border-white shadow-sm ${coverClass} cursor-pointer position-relative"${itemKeyAttr} onclick="this.querySelector('input').click()" title="Click to upload/change avatar" style="${hasImg ? `background-image:url(${val})` : ''}">
+        <div class="avatar ${avatarSize} rounded-circle bg-primary-subtle fg-primary border border-2 border-white shadow-sm ${coverClass} cursor-pointer position-relative"${itemKeyAttr} onclick="this.querySelector('input').click()" title="Click to upload/change avatar" style="${hasImg ? `background-image:url(${val})` : ''}">
             ${innerContent}
         </div>`.trim();
     }
@@ -924,13 +924,13 @@ class AdminUIUXTable {
         let headHtml = '<tr>';
 
         if (this.options.rowSelect === 'multiple') {
-            headHtml += `<th style="width: 40px;" class="ps-3 ps-lg-4"><input type="checkbox" class="form-check-input table-select-all-check"></th>`;
+            headHtml += `<th style="width: 40px;" class="ps-6 lg:ps-8"><input type="checkbox" class="form-check-input table-select-all-check"></th>`;
         } else if (this.options.rowSelect === 'single') {
-            headHtml += `<th style="width: 40px;" class="ps-3 ps-lg-4"></th>`;
+            headHtml += `<th style="width: 40px;" class="ps-6 lg:ps-8"></th>`;
         }
 
         if (this.isExpandable) {
-            headHtml += `<th style="width: 44px;" class="ps-3 text-center"></th>`;
+            headHtml += `<th style="width: 44px;" class="ps-6 text-center"></th>`;
         }
 
         this.mainSpecs.forEach((spec, colIdx) => {
@@ -952,7 +952,7 @@ class AdminUIUXTable {
             const isSortable = this.sortingConfig === true ||
                 (typeof this.sortingConfig === 'object' && this.sortingConfig !== null && (this.sortingConfig[colIdx] === true || this.sortingConfig[spec.mainKey] === true));
 
-            const sortIcon = isSortable ? '<i class="bi bi-arrow-down-up ms-1 small opacity-50 sort-icon"></i>' : '';
+            const sortIcon = isSortable ? '<i class="bi bi-arrow-down-up ms-2 small opacity-50 sort-icon"></i>' : '';
             const sortClass = isSortable ? 'sortable-th cursor-pointer' : '';
 
             const isSticky = this._isColSticky(colIdx, spec.mainKey);
@@ -967,7 +967,7 @@ class AdminUIUXTable {
         });
 
         if (this.effectiveActionHtml || this.isEditable) {
-            headHtml += `<th class="text-end pe-3" style="width: 90px;">Action</th>`;
+            headHtml += `<th class="text-end pe-6" style="width: 90px;">Action</th>`;
         }
 
         headHtml += '</tr>';
@@ -996,12 +996,12 @@ class AdminUIUXTable {
                 this.sort(sortKey, isAsc ? 'asc' : 'desc');
 
                 thead.querySelectorAll('.sort-icon').forEach(icon => {
-                    icon.className = 'bi bi-arrow-down-up ms-1 small opacity-50 sort-icon';
+                    icon.className = 'bi bi-arrow-down-up ms-2 small opacity-50 sort-icon';
                 });
                 const activeIcon = th.querySelector('.sort-icon');
                 if (activeIcon) {
-                    activeIcon.className = isAsc ? 'bi bi-sort-alpha-down ms-1 small text-primary sort-icon'
-                        : 'bi bi-sort-alpha-up ms-1 small text-primary sort-icon';
+                    activeIcon.className = isAsc ? 'bi bi-sort-alpha-down ms-2 small fg-primary sort-icon'
+                        : 'bi bi-sort-alpha-up ms-2 small fg-primary sort-icon';
                 }
             });
         });
@@ -1032,7 +1032,7 @@ class AdminUIUXTable {
         let tbodyHtml = '';
         if (paginated.length === 0) {
             const colCount = this.mainSpecs.length + (this.options.rowSelect ? 1 : 0) + (this.isExpandable ? 1 : 0) + (this.effectiveActionHtml || this.isEditable ? 1 : 0);
-            tbodyHtml = `<tr><td colspan="${colCount}" class="text-center text-secondary py-4"><i class="bi bi-search me-2 opacity-50"></i>No matching records found</td></tr>`;
+            tbodyHtml = `<tr><td colspan="${colCount}" class="text-center fg-secondary py-8"><i class="bi bi-search me-4 opacity-50"></i>No matching records found</td></tr>`;
         } else {
             paginated.forEach((item, itemIdx) => {
                 const rowId = item.id || `row-${start + itemIdx}`;
@@ -1043,14 +1043,14 @@ class AdminUIUXTable {
                 tbodyHtml += `<tr data-row-id="${rowId}">`;
 
                 if (this.options.rowSelect === 'multiple') {
-                    tbodyHtml += `<td style="width: 40px;" class="ps-3 ps-lg-4"><input type="checkbox" class="form-check-input row-select-check" data-id="${rowId}" ${isSelected ? 'checked' : ''}></td>`;
+                    tbodyHtml += `<td style="width: 40px;" class="ps-6 lg:ps-8"><input type="checkbox" class="form-check-input row-select-check" data-id="${rowId}" ${isSelected ? 'checked' : ''}></td>`;
                 } else if (this.options.rowSelect === 'single') {
-                    tbodyHtml += `<td style="width: 40px;" class="ps-3 ps-lg-4"><input type="radio" name="${this.element.id || 'table'}-radio" class="form-check-input row-select-radio" data-id="${rowId}" ${isSelected ? 'checked' : ''}></td>`;
+                    tbodyHtml += `<td style="width: 40px;" class="ps-6 lg:ps-8"><input type="radio" name="${this.element.id || 'table'}-radio" class="form-check-input row-select-radio" data-id="${rowId}" ${isSelected ? 'checked' : ''}></td>`;
                 }
 
                 if (this.isExpandable) {
-                    tbodyHtml += `<td style="width: 44px;" class="ps-3 text-center">
-                        <button type="button" class="btn btn-sm btn-square btn-link text-secondary p-0 table-row-expand-btn ${isExpanded ? 'active text-primary' : ''}" data-row-id="${rowId}" aria-label="Toggle details">
+                    tbodyHtml += `<td style="width: 44px;" class="ps-6 text-center">
+                        <button type="button" class="btn btn-sm btn-icon btn-link fg-secondary p-0 table-row-expand-btn ${isExpanded ? 'active fg-primary' : ''}" data-row-id="${rowId}" aria-label="Toggle details">
                             <i class="bi bi-chevron-${isExpanded ? 'down' : 'right'}"></i>
                         </button>
                     </td>`;
@@ -1064,7 +1064,7 @@ class AdminUIUXTable {
 
                     if (isEditing) {
                         if (spec.isGrid) {
-                            let gridInner = '<div class="row align-items-center gx-2 flex-nowrap">';
+                            let gridInner = '<div class="row align-items-center gx-4 flex-nowrap">';
                             spec.cols.forEach(colObj => {
                                 let colContent = '';
                                 let hasAvatar = false;
@@ -1116,7 +1116,7 @@ class AdminUIUXTable {
                         }
                     } else {
                         if (spec.isGrid) {
-                            let gridInner = '<div class="row align-items-center gx-2 flex-nowrap">';
+                            let gridInner = '<div class="row align-items-center gx-4 flex-nowrap">';
                             spec.cols.forEach(colObj => {
                                 let colContent = '';
                                 let hasImage = false;
@@ -1154,20 +1154,20 @@ class AdminUIUXTable {
                 if (this.effectiveActionHtml || this.isEditable) {
                     if (this.isEditable) {
                         if (isEditing) {
-                            tbodyHtml += `<td class="text-end pe-3 text-nowrap">
-                                <button type="button" class="btn btn-sm btn-square btn-success text-white table-row-save-btn me-1" data-row-id="${rowId}" title="Save changes" aria-label="Save"><i class="bi bi-check-lg"></i></button>
-                                <button type="button" class="btn btn-sm btn-square btn-outline-secondary table-row-cancel-btn" data-row-id="${rowId}" title="Cancel" aria-label="Cancel"><i class="bi bi-x-lg"></i></button>
+                            tbodyHtml += `<td class="text-end pe-6 text-nowrap">
+                                <button type="button" class="btn btn-sm btn-icon btn-success fg-white table-row-save-btn me-2" data-row-id="${rowId}" title="Save changes" aria-label="Save"><i class="bi bi-check-lg"></i></button>
+                                <button type="button" class="btn btn-sm btn-icon btn-outline-secondary table-row-cancel-btn" data-row-id="${rowId}" title="Cancel" aria-label="Cancel"><i class="bi bi-x-lg"></i></button>
                             </td>`;
                         } else {
                             const customAction = this.effectiveActionHtml ? this.effectiveActionHtml.replace(/\{(\w+)\}/g, (_, k) => item[k] !== undefined ? item[k] : (k === 'id' ? rowId : '')) : '';
-                            tbodyHtml += `<td class="text-end pe-3 text-nowrap">
+                            tbodyHtml += `<td class="text-end pe-6 text-nowrap">
                                 ${customAction}
-                                <button type="button" class="btn btn-sm btn-square btn-link text-primary table-row-edit-btn" data-row-id="${rowId}" title="Edit row" aria-label="Edit"><i class="bi bi-pencil"></i></button>
+                                <button type="button" class="btn btn-sm btn-icon btn-link fg-primary table-row-edit-btn" data-row-id="${rowId}" title="Edit row" aria-label="Edit"><i class="bi bi-pencil"></i></button>
                             </td>`;
                         }
                     } else {
                         const actionHtml = this.effectiveActionHtml.replace(/\{(\w+)\}/g, (_, k) => item[k] !== undefined ? item[k] : (k === 'id' ? rowId : ''));
-                        tbodyHtml += `<td class="text-end pe-3">${actionHtml}</td>`;
+                        tbodyHtml += `<td class="text-end pe-6">${actionHtml}</td>`;
                     }
                 }
 
@@ -1193,14 +1193,14 @@ class AdminUIUXTable {
                         detailKeys = this.allKeys.filter(k => !shownKeys.includes(k) && k !== 'avatar' && k !== 'id');
                     }
 
-                    let detailsHtml = '<div class="row g-2 py-2 px-1">';
+                    let detailsHtml = '<div class="row g-4 py-4 px-2">';
                     detailKeys.forEach(k => {
                         const val = item[k] !== undefined && item[k] !== null ? item[k] : '-';
                         const label = (k || '').replace(/([A-Z])/g, ' $1').replace(/^./, s => s.toUpperCase());
                         detailsHtml += `
-                            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                                <div class="p-2 px-3 rounded bg-body-tertiary h-100 border">
-                                    <div class="text-secondary small mb-1">${label}</div>
+                            <div class="col-12 sm:col-6 md:col-4 lg:col-3">
+                                <div class="p-4 px-6 rounded h-100 border">
+                                    <div class="fg-secondary small mb-2">${label}</div>
                                     <div class="fw-medium small text-truncate" title="${val}">${val}</div>
                                 </div>
                             </div>
@@ -1208,7 +1208,7 @@ class AdminUIUXTable {
                     });
                     detailsHtml += '</div>';
 
-                    tbodyHtml += `<tr class="expandable-detail-row bg-light-subtle" data-parent-row-id="${rowId}"><td colspan="${totalCols}" class="p-3 ps-4 pe-4">${detailsHtml}</td></tr>`;
+                    tbodyHtml += `<tr class="expandable-detail-row bg-light-subtle" data-parent-row-id="${rowId}"><td colspan="${totalCols}" class="p-6 ps-8 pe-8">${detailsHtml}</td></tr>`;
                 }
             });
 
@@ -1217,10 +1217,10 @@ class AdminUIUXTable {
                 const colCount = this.mainSpecs.length + (this.options.rowSelect ? 1 : 0) + (this.isExpandable ? 1 : 0) + (this.effectiveActionHtml || this.isEditable ? 1 : 0);
                 if (limit < total) {
                     const loadingMsg = this.options.infiniteLoadingMessage || 'Loading more data...';
-                    tbodyHtml += `<tr class="infinite-scroll-status"><td colspan="${colCount}" class="text-center text-secondary small py-3"><div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div>${loadingMsg}</td></tr>`;
+                    tbodyHtml += `<tr class="infinite-scroll-status"><td colspan="${colCount}" class="text-center fg-secondary small py-6"><div class="spinner-border spinner-border-sm fg-primary me-4" role="status"></div>${loadingMsg}</td></tr>`;
                 } else if (limit >= total && total > 0) {
                     const loadedMsg = this.options.infiniteLoadedMessage || 'All data loaded.';
-                    tbodyHtml += `<tr class="infinite-scroll-status"><td colspan="${colCount}" class="text-center text-secondary small py-2"><i class="bi bi-check-circle me-1 text-success"></i>${loadedMsg}</td></tr>`;
+                    tbodyHtml += `<tr class="infinite-scroll-status"><td colspan="${colCount}" class="text-center fg-secondary small py-4"><i class="bi bi-check-circle me-2 fg-success"></i>${loadedMsg}</td></tr>`;
                 }
             }
         }
@@ -1343,7 +1343,7 @@ class AdminUIUXTable {
 
         // Interactive modal and offcanvas field population on link click
         tbody.addEventListener('click', (e) => {
-            const trigger = e.target.closest('[data-bs-toggle="modal"], [data-bs-toggle="offcanvas"], [data-table-action], .table-offcanvas-link, .table-modal-link');
+            const trigger = e.target.closest('[data-bs-toggle="dialog"], [data-bs-toggle="drawer"], [data-table-action], .table-offcanvas-link, .table-modal-link');
             if (!trigger) return;
 
             const tr = trigger.closest('tr[data-row-id]');
@@ -1678,7 +1678,7 @@ function setupStaticHTMLTable(table) {
             let sortIcon = th.querySelector('.sort-icon');
             if (!sortIcon) {
                 sortIcon = document.createElement('i');
-                sortIcon.className = 'bi bi-arrow-down-up ms-1 small opacity-50 sort-icon';
+                sortIcon.className = 'bi bi-arrow-down-up ms-2 small opacity-50 sort-icon';
                 th.appendChild(sortIcon);
             }
 
@@ -1691,11 +1691,11 @@ function setupStaticHTMLTable(table) {
                     const icon = otherTh.querySelector('.sort-icon');
                     if (icon) {
                         if (otherTh === th) {
-                            icon.className = isAsc ? 'bi bi-sort-alpha-down ms-1 small text-primary sort-icon'
-                                : 'bi bi-sort-alpha-up ms-1 small text-primary sort-icon';
+                            icon.className = isAsc ? 'bi bi-sort-alpha-down ms-2 small fg-primary sort-icon'
+                                : 'bi bi-sort-alpha-up ms-2 small fg-primary sort-icon';
                         } else {
                             otherTh.removeAttribute('data-sort');
-                            icon.className = 'bi bi-arrow-down-up ms-1 small opacity-50 sort-icon';
+                            icon.className = 'bi bi-arrow-down-up ms-2 small opacity-50 sort-icon';
                         }
                     }
                 });
@@ -1826,7 +1826,7 @@ function setupStaticHTMLTable(table) {
     // 4. Static Modal & Offcanvas Field Population
     if (tbody) {
         tbody.addEventListener('click', (e) => {
-            const trigger = e.target.closest('[data-bs-toggle="modal"], [data-bs-toggle="offcanvas"], .table-offcanvas-link, .table-modal-link');
+            const trigger = e.target.closest('[data-bs-toggle="dialog"], [data-bs-toggle="drawer"], .table-offcanvas-link, .table-modal-link');
             if (!trigger) return;
 
             const tr = trigger.closest('tr');
@@ -1999,11 +1999,11 @@ class AdminUIUXMatrixTable {
                     if (isCurrentlyCollapsed) {
                         this.expandAll();
                         btn.setAttribute('data-collapsed', 'false');
-                        btn.innerHTML = '<i class="bi bi-arrows-collapse me-1"></i>Collapse Groups';
+                        btn.innerHTML = '<i class="bi bi-arrows-collapse me-2"></i>Collapse Groups';
                     } else {
                         this.collapseAll();
                         btn.setAttribute('data-collapsed', 'true');
-                        btn.innerHTML = '<i class="bi bi-arrows-expand me-1"></i>Expand Groups';
+                        btn.innerHTML = '<i class="bi bi-arrows-expand me-2"></i>Expand Groups';
                     }
                 });
             });
@@ -2215,7 +2215,7 @@ class AdminUIUXTreeTable {
         if (cols.length > 0) {
             let html = '<tr>';
             cols.forEach((col, idx) => {
-                const extraClass = idx === 0 ? 'ps-3 ps-lg-4' : '';
+                const extraClass = idx === 0 ? 'ps-6 lg:ps-8' : '';
                 html += `<th class="${extraClass}">${col}</th>`;
             });
             html += '</tr>';
@@ -2231,7 +2231,7 @@ class AdminUIUXTreeTable {
         }
 
         if (!this.data || this.data.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="10" class="text-center text-secondary py-4">No records found</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="10" class="text-center fg-secondary py-8">No records found</td></tr>';
             return;
         }
 
@@ -2296,17 +2296,17 @@ class AdminUIUXTreeTable {
                     let iconHtml = '';
 
                     if (hasChildren) {
-                        toggleHtml = `<button type="button" class="btn btn-sm btn-link text-decoration-none text-body p-0 me-2 tree-toggle-btn" aria-label="Toggle ${rawVal}"><i class="bi bi-chevron-down tree-toggle-icon"></i></button>`;
-                        iconHtml = `<i class="bi bi-folder2-open text-warning me-2 fs-6"></i>`;
+                        toggleHtml = `<button type="button" class="btn btn-sm btn-link text-decoration-none fg-body p-0 me-4 tree-toggle-btn" aria-label="Toggle ${rawVal}"><i class="bi bi-chevron-down tree-toggle-icon"></i></button>`;
+                        iconHtml = `<i class="bi bi-folder2-open fg-warning me-4"></i>`;
                     } else {
                         toggleHtml = `<span class="d-inline-block" style="width: 20px;"></span>`;
                         const isFolder = node.type === 'Folder' || node.type === 'Directory';
-                        const fileIcon = isFolder ? 'bi-folder text-warning' : (node.department ? 'bi-person-circle text-secondary' : 'bi-file-earmark-text text-secondary');
-                        iconHtml = `<i class="bi ${fileIcon} me-2 fs-6"></i>`;
+                        const fileIcon = isFolder ? 'bi-folder fg-warning' : (node.department ? 'bi-person-circle fg-secondary' : 'bi-file-earmark-text fg-secondary');
+                        iconHtml = `<i class="bi ${fileIcon} me-4"></i>`;
                     }
 
                     const textContent = cellClass ? `<span class="${cellClass}">${prefix}${rawVal}${suffix}</span>` : `${prefix}${rawVal}${suffix}`;
-                    tbodyHtml += `<td class="ps-3 ps-lg-4"><div class="d-flex align-items-center" style="padding-left: ${indentPx}px">${toggleHtml}${iconHtml}<span>${textContent}</span></div></td>`;
+                    tbodyHtml += `<td class="ps-6 lg:ps-8"><div class="d-flex align-items-center" style="padding-left: ${indentPx}px">${toggleHtml}${iconHtml}<span>${textContent}</span></div></td>`;
                 } else {
                     const formatted = cellClass ? `<span class="${cellClass}">${prefix}${rawVal}${suffix}</span>` : `${prefix}${rawVal}${suffix}`;
                     tbodyHtml += `<td>${formatted}</td>`;
@@ -2338,11 +2338,11 @@ class AdminUIUXTreeTable {
                     if (isCurrentlyCollapsed) {
                         this.expandAll();
                         btn.setAttribute('data-collapsed', 'false');
-                        btn.innerHTML = '<i class="bi bi-arrows-collapse me-1"></i>Collapse All';
+                        btn.innerHTML = '<i class="bi bi-arrows-collapse me-2"></i>Collapse All';
                     } else {
                         this.collapseAll();
                         btn.setAttribute('data-collapsed', 'true');
-                        btn.innerHTML = '<i class="bi bi-arrows-expand me-1"></i>Expand All';
+                        btn.innerHTML = '<i class="bi bi-arrows-expand me-2"></i>Expand All';
                     }
                 });
             });

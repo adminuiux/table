@@ -253,7 +253,7 @@ function renderPaginationUIComponent({
 
     pageItems.forEach(item => {
         if (item.type === 'ellipsis') {
-            html += `<li class="page-item disabled"><a class="page-link avatar rounded-circle border-0 text-secondary" href="javascript:void(0)" tabindex="-1" style="pointer-events: none; opacity: 0.65;">...</a></li>`;
+            html += `<li class="page-item disabled"><a class="page-link avatar rounded-circle border-0 fg-secondary" href="javascript:void(0)" tabindex="-1" style="pointer-events: none; opacity: 0.65;">...</a></li>`;
         } else {
             const active = item.page === currentPage ? 'active' : '';
             html += `<li class="page-item ${active}"><a class="page-link avatar rounded-circle" href="javascript:void(0)" data-page="${item.page}">${item.page}</a></li>`;
@@ -358,7 +358,7 @@ function renderProgressBar(val, progressConfig, itemKeyAttr = '') {
             <div class="progress flex-grow-1" style="height: ${height};">
                 <div class="progress-bar ${barClass}" role="progressbar" style="width: ${num}%" aria-valuenow="${num}" aria-valuemin="0" aria-valuemax="100"></div>
             </div>
-            ${showText ? `<span class="small text-secondary">${num}%</span>` : ''}
+            ${showText ? `<span class="small fg-secondary">${num}%</span>` : ''}
         </div>`;
 }
 
@@ -381,11 +381,11 @@ function populateContainerFields(container, data) {
             el.textContent = val;
             const valLower = String(val).toLowerCase();
             if (valLower.includes('active') || valLower.includes('success') || valLower.includes('complete')) {
-                el.className = 'badge text-bg-success light rounded-pill';
+                el.className = 'badge badge-subtle theme-success rounded-pill';
             } else if (valLower.includes('pending') || valLower.includes('warn') || valLower.includes('sched')) {
-                el.className = 'badge text-bg-warning light rounded-pill';
+                el.className = 'badge badge-subtle theme-warning rounded-pill';
             } else if (valLower.includes('inactive') || valLower.includes('danger')) {
-                el.className = 'badge text-bg-danger light rounded-pill';
+                el.className = 'badge badge-subtle theme-danger rounded-pill';
             }
         } else {
             el.textContent = val;
@@ -473,7 +473,7 @@ function renderCellContent(key, val, item, colIndex, dataIndex, dataClassMap, pr
         let avatarSize = 'avatar-40';
         const match = String(classSpec).match(/avatar-\d+/);
         if (match) avatarSize = match[0];
-        const avatarHtml = `<div class="avatar ${avatarSize} rounded-circle bg-primary-subtle text-primary border border-2 border-white shadow-sm"${itemKeyAttr}><i class="bi bi-person fs-1"></i></div>`;
+        const avatarHtml = `<div class="avatar ${avatarSize} rounded-circle bg-primary-subtle fg-primary border border-2 border-white shadow-sm"${itemKeyAttr}><i class="bi bi-person fs-xl"></i></div>`;
         return wrapWithLink(avatarHtml, linkSpec, item, allKeys);
     }
 
@@ -522,7 +522,7 @@ function renderEditableField(key, val, item, editableSpec, classSpec, dataIndex)
 
     if (editableSpec.type === 'select') {
         let optionsHtml = editableSpec.options.map(opt => `<option value="${opt}" ${String(opt).toLowerCase() === String(val).toLowerCase() ? 'selected' : ''}>${opt}</option>`).join('');
-        return `<select class="form-select form-select-sm table-edit-input" data-key="${key}"${itemKeyAttr}>${optionsHtml}</select>`;
+        return `<select class="form-control form-control-sm table-edit-input" data-key="${key}"${itemKeyAttr}>${optionsHtml}</select>`;
     }
     if (editableSpec.type === 'date') {
         let dateVal = '';
@@ -548,10 +548,10 @@ function renderEditableField(key, val, item, editableSpec, classSpec, dataIndex)
         const hasImg = val && isImagePath(val);
         const coverClass = hasImg ? 'cover-image' : '';
         const innerContent = hasImg
-            ? `<input type="file" accept="image/*" class="d-none table-edit-file" data-key="${key}"><img src="${val}" alt="Avatar" class="rounded"><i class="bi bi-camera-fill small position-absolute top-50 start-50 translate-middle p-1 rounded avatar avatar-20 bg-light"></i>`
-            : `<input type="file" accept="image/*" class="d-none table-edit-file" data-key="${key}"><i class="bi bi-person fs-1"></i>`;
+            ? `<input type="file" accept="image/*" class="d-none table-edit-file" data-key="${key}"><img src="${val}" alt="Avatar" class="rounded"><i class="bi bi-camera-fill small position-absolute top-50 start-50 translate-middle p-1 rounded avatar avatar-sm bg-light"></i>`
+            : `<input type="file" accept="image/*" class="d-none table-edit-file" data-key="${key}"><i class="bi bi-person fs-xl"></i>`;
         return `
-        <div class="avatar ${avatarSize} rounded-circle bg-primary-subtle text-primary border border-2 border-white shadow-sm ${coverClass} cursor-pointer position-relative"${itemKeyAttr} onclick="this.querySelector('input').click()" title="Click to upload/change avatar" style="${hasImg ? `background-image:url(${val})` : ''}">
+        <div class="avatar ${avatarSize} rounded-circle bg-primary-subtle fg-primary border border-2 border-white shadow-sm ${coverClass} cursor-pointer position-relative"${itemKeyAttr} onclick="this.querySelector('input').click()" title="Click to upload/change avatar" style="${hasImg ? `background-image:url(${val})` : ''}">
             ${innerContent}
         </div>`.trim();
     }
@@ -1000,8 +1000,8 @@ class AdminUIUXTable {
                 });
                 const activeIcon = th.querySelector('.sort-icon');
                 if (activeIcon) {
-                    activeIcon.className = isAsc ? 'bi bi-sort-alpha-down ms-1 small text-primary sort-icon'
-                        : 'bi bi-sort-alpha-up ms-1 small text-primary sort-icon';
+                    activeIcon.className = isAsc ? 'bi bi-sort-alpha-down ms-1 small fg-primary sort-icon'
+                        : 'bi bi-sort-alpha-up ms-1 small fg-primary sort-icon';
                 }
             });
         });
@@ -1032,7 +1032,7 @@ class AdminUIUXTable {
         let tbodyHtml = '';
         if (paginated.length === 0) {
             const colCount = this.mainSpecs.length + (this.options.rowSelect ? 1 : 0) + (this.isExpandable ? 1 : 0) + (this.effectiveActionHtml || this.isEditable ? 1 : 0);
-            tbodyHtml = `<tr><td colspan="${colCount}" class="text-center text-secondary py-4"><i class="bi bi-search me-2 opacity-50"></i>No matching records found</td></tr>`;
+            tbodyHtml = `<tr><td colspan="${colCount}" class="text-center fg-secondary py-4"><i class="bi bi-search me-2 opacity-50"></i>No matching records found</td></tr>`;
         } else {
             paginated.forEach((item, itemIdx) => {
                 const rowId = item.id || `row-${start + itemIdx}`;
@@ -1050,7 +1050,7 @@ class AdminUIUXTable {
 
                 if (this.isExpandable) {
                     tbodyHtml += `<td style="width: 44px;" class="ps-3 text-center">
-                        <button type="button" class="btn btn-sm btn-square btn-link text-secondary p-0 table-row-expand-btn ${isExpanded ? 'active text-primary' : ''}" data-row-id="${rowId}" aria-label="Toggle details">
+                        <button type="button" class="btn btn-sm btn-icon btn-link fg-secondary p-0 table-row-expand-btn ${isExpanded ? 'active fg-primary' : ''}" data-row-id="${rowId}" aria-label="Toggle details">
                             <i class="bi bi-chevron-${isExpanded ? 'down' : 'right'}"></i>
                         </button>
                     </td>`;
@@ -1155,14 +1155,14 @@ class AdminUIUXTable {
                     if (this.isEditable) {
                         if (isEditing) {
                             tbodyHtml += `<td class="text-end pe-3 text-nowrap">
-                                <button type="button" class="btn btn-sm btn-square btn-success text-white table-row-save-btn me-1" data-row-id="${rowId}" title="Save changes" aria-label="Save"><i class="bi bi-check-lg"></i></button>
-                                <button type="button" class="btn btn-sm btn-square btn-outline-secondary table-row-cancel-btn" data-row-id="${rowId}" title="Cancel" aria-label="Cancel"><i class="bi bi-x-lg"></i></button>
+                                <button type="button" class="btn btn-sm btn-icon btn-success text-white table-row-save-btn me-1" data-row-id="${rowId}" title="Save changes" aria-label="Save"><i class="bi bi-check-lg"></i></button>
+                                <button type="button" class="btn btn-sm btn-icon btn-outline-secondary table-row-cancel-btn" data-row-id="${rowId}" title="Cancel" aria-label="Cancel"><i class="bi bi-x-lg"></i></button>
                             </td>`;
                         } else {
                             const customAction = this.effectiveActionHtml ? this.effectiveActionHtml.replace(/\{(\w+)\}/g, (_, k) => item[k] !== undefined ? item[k] : (k === 'id' ? rowId : '')) : '';
                             tbodyHtml += `<td class="text-end pe-3 text-nowrap">
                                 ${customAction}
-                                <button type="button" class="btn btn-sm btn-square btn-link text-primary table-row-edit-btn" data-row-id="${rowId}" title="Edit row" aria-label="Edit"><i class="bi bi-pencil"></i></button>
+                                <button type="button" class="btn btn-sm btn-icon btn-link fg-primary table-row-edit-btn" data-row-id="${rowId}" title="Edit row" aria-label="Edit"><i class="bi bi-pencil"></i></button>
                             </td>`;
                         }
                     } else {
@@ -1199,8 +1199,8 @@ class AdminUIUXTable {
                         const label = (k || '').replace(/([A-Z])/g, ' $1').replace(/^./, s => s.toUpperCase());
                         detailsHtml += `
                             <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                                <div class="p-2 px-3 rounded bg-body-tertiary h-100 border">
-                                    <div class="text-secondary small mb-1">${label}</div>
+                                <div class="p-2 px-3 rounded h-100 border">
+                                    <div class="fg-secondary small mb-1">${label}</div>
                                     <div class="fw-medium small text-truncate" title="${val}">${val}</div>
                                 </div>
                             </div>
@@ -1217,10 +1217,10 @@ class AdminUIUXTable {
                 const colCount = this.mainSpecs.length + (this.options.rowSelect ? 1 : 0) + (this.isExpandable ? 1 : 0) + (this.effectiveActionHtml || this.isEditable ? 1 : 0);
                 if (limit < total) {
                     const loadingMsg = this.options.infiniteLoadingMessage || 'Loading more data...';
-                    tbodyHtml += `<tr class="infinite-scroll-status"><td colspan="${colCount}" class="text-center text-secondary small py-3"><div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div>${loadingMsg}</td></tr>`;
+                    tbodyHtml += `<tr class="infinite-scroll-status"><td colspan="${colCount}" class="text-center fg-secondary small py-3"><div class="spinner-border spinner-border-sm fg-primary me-2" role="status"></div>${loadingMsg}</td></tr>`;
                 } else if (limit >= total && total > 0) {
                     const loadedMsg = this.options.infiniteLoadedMessage || 'All data loaded.';
-                    tbodyHtml += `<tr class="infinite-scroll-status"><td colspan="${colCount}" class="text-center text-secondary small py-2"><i class="bi bi-check-circle me-1 text-success"></i>${loadedMsg}</td></tr>`;
+                    tbodyHtml += `<tr class="infinite-scroll-status"><td colspan="${colCount}" class="text-center fg-secondary small py-2"><i class="bi bi-check-circle me-1 text-success"></i>${loadedMsg}</td></tr>`;
                 }
             }
         }
@@ -1691,8 +1691,8 @@ function setupStaticHTMLTable(table) {
                     const icon = otherTh.querySelector('.sort-icon');
                     if (icon) {
                         if (otherTh === th) {
-                            icon.className = isAsc ? 'bi bi-sort-alpha-down ms-1 small text-primary sort-icon'
-                                : 'bi bi-sort-alpha-up ms-1 small text-primary sort-icon';
+                            icon.className = isAsc ? 'bi bi-sort-alpha-down ms-1 small fg-primary sort-icon'
+                                : 'bi bi-sort-alpha-up ms-1 small fg-primary sort-icon';
                         } else {
                             otherTh.removeAttribute('data-sort');
                             icon.className = 'bi bi-arrow-down-up ms-1 small opacity-50 sort-icon';
@@ -2231,7 +2231,7 @@ class AdminUIUXTreeTable {
         }
 
         if (!this.data || this.data.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="10" class="text-center text-secondary py-4">No records found</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="10" class="text-center fg-secondary py-4">No records found</td></tr>';
             return;
         }
 
@@ -2297,12 +2297,12 @@ class AdminUIUXTreeTable {
 
                     if (hasChildren) {
                         toggleHtml = `<button type="button" class="btn btn-sm btn-link text-decoration-none text-body p-0 me-2 tree-toggle-btn" aria-label="Toggle ${rawVal}"><i class="bi bi-chevron-down tree-toggle-icon"></i></button>`;
-                        iconHtml = `<i class="bi bi-folder2-open text-warning me-2 fs-6"></i>`;
+                        iconHtml = `<i class="bi bi-folder2-open text-warning me-2"></i>`;
                     } else {
                         toggleHtml = `<span class="d-inline-block" style="width: 20px;"></span>`;
                         const isFolder = node.type === 'Folder' || node.type === 'Directory';
-                        const fileIcon = isFolder ? 'bi-folder text-warning' : (node.department ? 'bi-person-circle text-secondary' : 'bi-file-earmark-text text-secondary');
-                        iconHtml = `<i class="bi ${fileIcon} me-2 fs-6"></i>`;
+                        const fileIcon = isFolder ? 'bi-folder text-warning' : (node.department ? 'bi-person-circle fg-secondary' : 'bi-file-earmark-text fg-secondary');
+                        iconHtml = `<i class="bi ${fileIcon} me-2"></i>`;
                     }
 
                     const textContent = cellClass ? `<span class="${cellClass}">${prefix}${rawVal}${suffix}</span>` : `${prefix}${rawVal}${suffix}`;
