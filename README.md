@@ -48,10 +48,10 @@ npm install @adminuiux/table
 
 ```html
 <!-- jsDelivr -->
-<script src="https://cdn.jsdelivr.net/npm/@adminuiux/table/dist/table.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@adminuiux/table@1.0.1/dist/table.min.js"></script>
 
 <!-- unpkg -->
-<script src="https://unpkg.com/@adminuiux/table/dist/table.min.js"></script>
+<script src="https://unpkg.com/@adminuiux/table@1.0.1/dist/table.min.js"></script>
 ```
 
 ---
@@ -66,7 +66,7 @@ npm install @adminuiux/table
 <div id="table-records"></div>
 <div id="table-pagination"></div>
 
-<script src="../../assets/js/plugins-custom/table/dist/table.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@adminuiux/table@1.0.1/dist/table.min.js"></script>
 ```
 
 ### 2. Programmatic JavaScript Initialization

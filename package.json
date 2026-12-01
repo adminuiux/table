@@ -1,6 +1,6 @@
 {
   "name": "@adminuiux/table",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Advanced, zero-dependency declarative dynamic JSON, static HTML, matrix, pivot summary, and hierarchical tree table management engine with sorting, pagination, search, sticky headers, inline editing, and infinite scrolling.",
   "main": "dist/table.js",
   "module": "dist/table.esm.js",
@@ -26,7 +26,7 @@
   ],
   "scripts": {
     "test": "node test/table.test.js",
-    "build": "node scripts/build.js",
+    "build": "node scripts/sync-version.js && node scripts/build.js",
     "version:sync": "node scripts/sync-version.js"
   },
   "keywords": [

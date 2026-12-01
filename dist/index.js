@@ -13,7 +13,9 @@ import {
     DEFAULT_TABLE_OPTIONS,
     MATRIX_DEFAULTS,
     TREE_DEFAULTS,
-    parseConfigMap
+    parseConfigMap,
+    BREAKPOINT_WIDTHS,
+    isBreakpointVisible
 } from './table.js';
 
 export {
@@ -25,7 +27,9 @@ export {
     DEFAULT_TABLE_OPTIONS,
     MATRIX_DEFAULTS,
     TREE_DEFAULTS,
-    parseConfigMap
+    parseConfigMap,
+    BREAKPOINT_WIDTHS,
+    isBreakpointVisible
 };
 
 export default AdminUIUXTable;

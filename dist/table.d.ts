@@ -28,6 +28,8 @@ export interface TableOptions {
     infiniteScroll?: boolean;
     serverSide?: boolean;
     serverUrl?: string;
+    responsiveColumn?: Record<string, string> | string;
+    expandableColumn?: any;
     onRowClick?: (row: any, index: number, event: MouseEvent) => void;
     onRowSelect?: (selectedRows: any[]) => void;
     onSort?: (key: string, direction: 'asc' | 'desc') => void;
@@ -76,6 +78,8 @@ export declare const DEFAULT_TABLE_OPTIONS: TableOptions;
 export declare const MATRIX_DEFAULTS: any;
 export declare const TREE_DEFAULTS: any;
 export declare function parseConfigMap(attr: string): Record<string, any>;
+export declare const BREAKPOINT_WIDTHS: Record<string, number>;
+export declare function isBreakpointVisible(bpValue: string, width?: number): boolean;
 
 export default AdminUIUXTable;
 

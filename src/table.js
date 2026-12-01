@@ -8,6 +8,191 @@
 // 1. Shared Global Constants & Utilities
 // =========================================================================
 
+const TABLE_STYLES_ID = 'adminuiux-table-styles';
+
+const TABLE_INJECTED_CSS = `
+/* AdminUIUX Table & Tree Table Engine Styles */
+table.table, table.data-table {
+  font-size: 0.875rem;
+}
+
+table.table > :not(caption) > * > *:not([class*=fg-])):not(th) ,
+table.data-table > :not(caption) > * > *:not([class*=fg-])):not(th)  {
+  color: var(--table-color);
+}
+
+table.table > thead, table.data-table > thead {
+  z-index: 3;
+}
+
+table.table > thead > tr > th, table.table > thead > tr > td,
+table.data-table > thead > tr > th, table.data-table > thead > tr > td {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--secondary-fg);
+  border-bottom: 1px solid var(--border-color);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background-color: var(--table-bg);
+  box-shadow: none;
+}
+
+table.table > tbody, table.data-table > tbody {
+  z-index: 0;
+  position: relative;
+}
+
+table.table > tbody > tr > td, table.table > tbody > tr > th,
+table.data-table > tbody > tr > td, table.data-table > tbody > tr > th {
+  border-bottom: 1px dashed var(--border-color);
+  background-color: var(--table-bg);
+  box-shadow: none;
+}
+
+table.table > tbody:last-child > tr:last-child > td, table.table > tbody:last-child > tr:last-child > th,
+table.table > tbody > tr:last-child > td, table.table > tbody > tr:last-child > th,
+table.data-table > tbody:last-child > tr:last-child > td, table.data-table > tbody:last-child > tr:last-child > th,
+table.data-table > tbody > tr:last-child > td, table.data-table > tbody > tr:last-child > th {
+  border-bottom: 0;
+}
+
+table.table > tfoot > tr > td, table.data-table > tfoot > tr > td {
+  --table-border-width: 0;
+  border-bottom: 0;
+  background-color: var(--body-bg);
+  box-shadow: none;
+}
+
+table.table.bg-transparent, table.data-table.bg-transparent {
+  background: transparent !important;
+}
+
+table.table.bg-transparent thead tr th, table.data-table.bg-transparent thead tr th {
+  background: transparent !important;
+}
+
+table.table.bg-transparent tbody tr td, table.table.bg-transparent tbody tr th,
+table.data-table.bg-transparent tbody tr td, table.data-table.bg-transparent tbody tr th {
+  background: transparent !important;
+}
+
+table.table.sticky-table, table.data-table.sticky-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 0;
+}
+
+table.table.sticky-table.table-bordered, table.data-table.sticky-table.table-bordered {
+  border: 0 !important;
+}
+
+table.table.sticky-table.table-bordered th, table.table.sticky-table.table-bordered td,
+table.data-table.sticky-table.table-bordered th, table.data-table.sticky-table.table-bordered td {
+  border: 0;
+  border-right: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+table.table.sticky-table.table-bordered th:last-child, table.table.sticky-table.table-bordered td:last-child,
+table.data-table.sticky-table.table-bordered th:last-child, table.data-table.sticky-table.table-bordered td:last-child {
+  border-right: none;
+}
+
+table.table.sticky-table.table-bordered tbody tr:last-child th, table.table.sticky-table.table-bordered tbody tr:last-child td,
+table.data-table.sticky-table.table-bordered tbody tr:last-child th, table.data-table.sticky-table.table-bordered tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Sticky Headers */
+table.table.sticky-table > thead.sticky-top, table.data-table.sticky-table > thead.sticky-top {
+  z-index: 4;
+  position: sticky;
+  top: 0;
+  background-color: light-dark(rgba(255, 255, 255, 0.65), rgba(33, 37, 41, 0.75)) !important;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+table.table.sticky-table > thead.sticky-top tr th, table.data-table.sticky-table > thead.sticky-top tr th {
+  z-index: 3;
+  border-collapse: separate;
+  position: relative;
+  background-color: transparent;
+}
+
+table.table.sticky-table > thead.sticky-top tr th.sticky-col, table.data-table.sticky-table > thead.sticky-top tr th.sticky-col,
+table.table.sticky-table > thead tr > th.sticky-col, table.data-table.sticky-table > thead tr > th.sticky-col {
+  position: sticky;
+  background-color: var(--table-bg);
+  z-index: 5;
+}
+
+table.table.sticky-table > thead.sticky-top tr th.sticky-col-last:before, table.data-table.sticky-table > thead.sticky-top tr th.sticky-col-last:before,
+table.table.sticky-table > thead tr > th.sticky-col-last:before, table.data-table.sticky-table > thead tr > th.sticky-col-last:before {
+  content: "";
+  top: 0;
+  right: -10px;
+  height: 100%;
+  width: 10px;
+  position: absolute;
+  background-image: linear-gradient(to right, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0));
+}
+
+table.table.sticky-table > thead.sticky-top tr th:last-child::after, table.data-table.sticky-table > thead.sticky-top tr th:last-child::after {
+  right: 0px;
+}
+
+/* Sticky Columns in Body */
+table.table.sticky-table > tbody > tr > td.sticky-col, table.table.sticky-table > tbody > tr > th.sticky-col,
+table.data-table.sticky-table > tbody > tr > td.sticky-col, table.data-table.sticky-table > tbody > tr > th.sticky-col {
+  position: sticky;
+  z-index: 2;
+  background-color: light-dark(rgba(255, 255, 255, 0.65), rgba(33, 37, 41, 0.75)) !important;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+table.table.sticky-table > tbody > tr > td.sticky-col-last:before, table.table.sticky-table > tbody > tr > th.sticky-col-last:before,
+table.data-table.sticky-table > tbody > tr > td.sticky-col-last:before, table.data-table.sticky-table > tbody > tr > th.sticky-col-last:before {
+  content: "";
+  top: 0;
+  right: -10px;
+  height: 100%;
+  width: 10px;
+  position: absolute;
+  background-image: linear-gradient(to right, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0));
+}
+
+table.table.table-borderless td, table.table.table-borderless th,
+table.data-table.table-borderless td, table.data-table.table-borderless th {
+  border-bottom: 0 !important;
+}
+
+table.table .form-control ~ .form-control, table.data-table .form-control ~ .form-control {
+  margin-top: 0.5rem;
+}
+
+/* Tree table */
+.tree-node-haschild{
+  cursor: pointer;
+}
+`;
+
+function injectTableStyles() {
+    if (typeof document === 'undefined') return;
+    if (typeof document.getElementById === 'function' && document.getElementById(TABLE_STYLES_ID)) return;
+    if (typeof document.createElement !== 'function') return;
+
+    const style = document.createElement('style');
+    style.id = TABLE_STYLES_ID;
+    style.textContent = TABLE_INJECTED_CSS;
+    if (document.head) {
+        document.head.appendChild(style);
+    } else if (document.documentElement) {
+        document.documentElement.appendChild(style);
+    }
+}
+
 const DEFAULT_TABLE_OPTIONS = {
     pageLength: 10,
     calculateTotals: false,
@@ -46,8 +231,27 @@ const DEFAULT_TABLE_OPTIONS = {
     onRowSelect: null,
     onRowSelectChecked: null,
     expandedContent: null,
-    selectionToolbar: null
+    selectionToolbar: null,
+    responsiveColumn: null,
+    expandableColumn: null
 };
+
+const BREAKPOINT_WIDTHS = {
+    xs: 0,
+    sm: 576,
+    md: 768,
+    lg: 1024,
+    xl: 1280,
+    '2xl': 1536,
+    xxl: 1536
+};
+
+function isBreakpointVisible(bpValue, width = (typeof window !== 'undefined' ? window.innerWidth : 1920)) {
+    if (!bpValue) return true;
+    const bp = String(bpValue).trim().toLowerCase();
+    const minWidth = BREAKPOINT_WIDTHS[bp] !== undefined ? BREAKPOINT_WIDTHS[bp] : 0;
+    return width >= minWidth;
+}
 
 const MATRIX_DEFAULTS = {
     calculateTotals: true,
@@ -446,7 +650,7 @@ function wrapWithLink(innerContent, linkSpec, item, allKeys = []) {
         }
     }
 
-    return `<a href="${href}" ${targetAttr} ${toggleAttr} ${bsTargetAttr} ${rowDataAttr} class="fg-reset text-decoration-none cursor-pointer">${innerContent}</a>`;
+    return `<a href="${href}" ${targetAttr} ${toggleAttr} ${bsTargetAttr} ${rowDataAttr} class="text-decoration-none cursor-pointer">${innerContent}</a>`;
 }
 
 function renderCellContent(key, val, item, colIndex, dataIndex, dataClassMap, prefixMap, suffixMap, linkMap, progressMap, allKeys = []) {
@@ -464,16 +668,16 @@ function renderCellContent(key, val, item, colIndex, dataIndex, dataClassMap, pr
     }
 
     if (isImagePath(val)) {
-        const imgClass = classSpec || 'avatar avatar-40 rounded-circle';
+        const imgClass = classSpec || 'avatar avatar-lg rounded-circle';
         const imgHtml = `<img src="${val}" alt="${key}" class="${imgClass}"${itemKeyAttr}>`;
         return wrapWithLink(imgHtml, linkSpec, item, allKeys);
     }
 
     if (classSpec && String(classSpec).includes('avatar')) {
-        let avatarSize = 'avatar-40';
+        let avatarSize = 'avatar-lg';
         const match = String(classSpec).match(/avatar-\d+/);
         if (match) avatarSize = match[0];
-        const avatarHtml = `<div class="avatar ${avatarSize} rounded-circle bg-primary-subtle fg-primary border border-2 border-white shadow-sm"${itemKeyAttr}><i class="bi bi-person fs-xl"></i></div>`;
+        const avatarHtml = `<div class="avatar ${avatarSize} rounded-circle bg-primary bg-10 fg-primary border border-2 border-white shadow-sm"${itemKeyAttr}><i class="bi bi-person fs-xl"></i></div>`;
         return wrapWithLink(avatarHtml, linkSpec, item, allKeys);
     }
 
@@ -507,6 +711,7 @@ function getEditableSpec(editableMap, key, dataIndex) {
         return { type: 'select', options };
     }
     if (str === 'date') return { type: 'date' };
+    if (str === 'daterange' || str === 'date-range') return { type: 'daterange' };
     if (str === 'file') return { type: 'file' };
     if (str === 'number') return { type: 'number' };
     if (str === 'email') return { type: 'email' };
@@ -524,23 +729,39 @@ function renderEditableField(key, val, item, editableSpec, classSpec, dataIndex)
         let optionsHtml = editableSpec.options.map(opt => `<option value="${opt}" ${String(opt).toLowerCase() === String(val).toLowerCase() ? 'selected' : ''}>${opt}</option>`).join('');
         return `<select class="form-control form-control-sm table-edit-input" data-key="${key}"${itemKeyAttr}>${optionsHtml}</select>`;
     }
-    if (editableSpec.type === 'date') {
+    if (editableSpec.type === 'date' || editableSpec.type === 'daterange') {
+        const isRange = editableSpec.type === 'daterange';
+        const mode = isRange ? 'multiple-ranged' : 'single';
+        const monthsCount = isRange ? 2 : 1;
+        const placeholder = isRange ? 'YYYY-MM-DD – YYYY-MM-DD' : 'DD/MM/YYYY';
+        const inlineSize = isRange ? 'inline-size: 20rem;' : 'inline-size: 16rem;';
+
         let dateVal = '';
         if (val) {
-            const d = new Date(val);
-            if (!isNaN(d.getTime())) {
-                dateVal = d.toISOString().split('T')[0];
+            if (isRange) {
+                dateVal = String(val);
             } else {
-                dateVal = val;
+                const d = new Date(val);
+                if (!isNaN(d.getTime())) {
+                    dateVal = d.toISOString().split('T')[0];
+                } else {
+                    dateVal = val;
+                }
             }
         }
-        return `<input type="date" class="form-control form-control-sm table-edit-input" data-key="${key}" value="${dateVal}"${itemKeyAttr}>`;
+        return `
+        <div class="form-control form-control-sm form-adorn max-w-100" style="${inlineSize}">
+            <input type="text" class="form-ghost table-edit-input" data-key="${key}" value="${dateVal}" data-bs-toggle="datepicker" data-bs-selection-mode="${mode}" data-bs-display-months-count="${monthsCount}" data-bs-show-on-focus="false" data-bs-locale="en-GB" autocomplete="off" placeholder="${placeholder}"${itemKeyAttr}>
+            <button type="button" class="btn-icon btn-link table-edit-datepicker-btn" aria-label="Choose date">
+                <i class="bi bi-calendar-week"></i>
+            </button>
+        </div>`.trim();
     }
     if (editableSpec.type === 'number') {
         return `<input type="number" class="form-control form-control-sm table-edit-input" data-key="${key}" value="${val}"${itemKeyAttr}>`;
     }
     if (editableSpec.type === 'file') {
-        let avatarSize = 'avatar-50';
+        let avatarSize = 'avatar-lg';
         if (classSpec && typeof classSpec === 'string') {
             const match = classSpec.match(/avatar-\d+/);
             if (match) avatarSize = match[0];
@@ -551,7 +772,7 @@ function renderEditableField(key, val, item, editableSpec, classSpec, dataIndex)
             ? `<input type="file" accept="image/*" class="d-none table-edit-file" data-key="${key}"><img src="${val}" alt="Avatar" class="rounded"><i class="bi bi-camera-fill small position-absolute top-50 start-50 translate-middle p-2 rounded avatar avatar-sm bg-light"></i>`
             : `<input type="file" accept="image/*" class="d-none table-edit-file" data-key="${key}"><i class="bi bi-person fs-xl"></i>`;
         return `
-        <div class="avatar ${avatarSize} rounded-circle bg-primary-subtle fg-primary border border-2 border-white shadow-sm ${coverClass} cursor-pointer position-relative"${itemKeyAttr} onclick="this.querySelector('input').click()" title="Click to upload/change avatar" style="${hasImg ? `background-image:url(${val})` : ''}">
+        <div class="avatar ${avatarSize} rounded-circle bg-primary bg-10 fg-primary border border-2 border-white shadow-sm ${coverClass} cursor-pointer position-relative"${itemKeyAttr} onclick="this.querySelector('input').click()" title="Click to upload/change avatar" style="${hasImg ? `background-image:url(${val})` : ''}">
             ${innerContent}
         </div>`.trim();
     }
@@ -582,24 +803,46 @@ function fetchFirstValidJSON(paths) {
 function getFilterValuesFromSelector(selector) {
     if (!selector) return [];
     try {
-        const els = Array.from(document.querySelectorAll(selector));
+        const rawEls = Array.from(document.querySelectorAll(selector));
+        const els = [];
+        rawEls.forEach(el => {
+            if (el.tagName === 'SELECT' || el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                els.push(el);
+            } else {
+                const inner = el.querySelectorAll('select, input, textarea');
+                if (inner.length > 0) {
+                    inner.forEach(i => els.push(i));
+                } else {
+                    els.push(el);
+                }
+            }
+        });
         const values = [];
         els.forEach(el => {
             if (el.tagName === 'SELECT') {
-                const val = el.value.trim();
-                if (val && val !== 'all' && val !== 'All' && val !== '-1' && val !== '') {
-                    values.push(val);
+                if (el.multiple) {
+                    Array.from(el.selectedOptions).forEach(opt => {
+                        const val = opt.value.trim();
+                        if (val && val !== 'all' && val !== 'All' && val !== '-1' && val !== '') {
+                            values.push({ value: val, exact: true });
+                        }
+                    });
+                } else {
+                    const val = el.value.trim();
+                    if (val && val !== 'all' && val !== 'All' && val !== '-1' && val !== '') {
+                        values.push({ value: val, exact: true });
+                    }
                 }
             } else if (el.tagName === 'INPUT') {
                 if (el.type === 'checkbox' || el.type === 'radio') {
                     if (el.checked && el.value && el.value !== 'all' && el.value !== 'on') {
-                        values.push(el.value.trim());
+                        values.push({ value: el.value.trim(), exact: true });
                     }
                 } else if (el.value.trim()) {
-                    values.push(el.value.trim());
+                    values.push({ value: el.value.trim(), exact: false });
                 }
             } else if (el.tagName === 'TEXTAREA' && el.value.trim()) {
-                values.push(el.value.trim());
+                values.push({ value: el.value.trim(), exact: false });
             }
         });
         return values;
@@ -615,6 +858,7 @@ function getFilterValuesFromSelector(selector) {
 
 class AdminUIUXTable {
     constructor(element, options = {}) {
+        injectTableStyles();
         this.element = typeof element === 'string' ? document.querySelector(element) : element;
         if (!this.element) return;
 
@@ -731,6 +975,9 @@ class AdminUIUXTable {
         const expCol = getAttr('data-expandable-column') || getAttr('data-expandable-columns') || getAttr('data-expandable') || getAttr('data-expandable-row');
         if (expCol) cfg.expandableColumn = expCol;
 
+        const respCol = getAttr('data-responsive-column') || getAttr('data-responsive-columns') || getAttr('data-responsive');
+        if (respCol) cfg.responsiveColumn = respCol;
+
         const editable = getAttr('data-editable') || getAttr('data-edit');
         if (editable) cfg.editable = editable;
 
@@ -792,6 +1039,7 @@ class AdminUIUXTable {
         this._parseSchemaConfigs();
         this._renderThead();
         this._bindFilters();
+        this._bindResize();
         this.render();
         this.dispatch('loaded', { total: this.state.totalRecords });
     }
@@ -818,7 +1066,7 @@ class AdminUIUXTable {
             this.columnNamesMap = parseConfigMap(this.options.columnName, false);
         }
         this.stickyColumnsConfig = parseIndexListConfig(this.options.stickyColumn);
-        if (this.options.stickyHeader || this.stickyColumnsConfig) {
+        if (this.options.stickyHeader || this.stickyColumnsConfig || this._isCheckboxSticky()) {
             this.element.classList.add('sticky-table');
         }
         this.sortingConfig = parseIndexListConfig(this.options.sorting);
@@ -827,6 +1075,27 @@ class AdminUIUXTable {
         this.isExpandable = Boolean(this.options.expandableRow || this.options.expandableColumn || this.options.expandableColumns || this.element.getAttribute('data-expandable-column') || this.element.getAttribute('data-expandable-columns') || this.element.getAttribute('data-expandable') === 'true');
         this.editableMap = parseConfigMap(this.options.editable);
         this.isEditable = Boolean(this.options.editable || this.element.getAttribute('data-editable') || this.element.getAttribute('data-edit'));
+
+        this.responsiveColumnMap = parseConfigMap(this.options.responsiveColumn || this.options.responsiveColumns);
+        if (this.element) {
+            const existingThs = Array.from(this.element.querySelectorAll('thead th'));
+            let dataOffset = 0;
+            if (existingThs.length > 0) {
+                if (existingThs[0].querySelector('input[type="checkbox"], input[type="radio"]') || existingThs[0].classList.contains('row-select-th')) {
+                    dataOffset = 1;
+                }
+                existingThs.forEach((th, idx) => {
+                    const bp = th.getAttribute('data-responsive-column') || th.getAttribute('data-responsive') || th.getAttribute('data-breakpoint');
+                    if (bp) {
+                        const dataIdx = idx - dataOffset;
+                        if (dataIdx >= 0 && this.responsiveColumnMap[String(dataIdx)] === undefined) {
+                            this.responsiveColumnMap[String(dataIdx)] = bp.trim();
+                        }
+                    }
+                });
+            }
+        }
+        this.hasResponsiveColumns = Object.keys(this.responsiveColumnMap).length > 0;
 
         // Parse Show Columns, Array Grid Rows, & Merged Groups
         this.mainSpecs = [];
@@ -864,6 +1133,25 @@ class AdminUIUXTable {
         }
     }
 
+    _hasAnyStickyCol() {
+        if (!this.stickyColumnsConfig) return false;
+        if (this.stickyColumnsConfig === true) return true;
+        if (Array.isArray(this.stickyColumnsConfig)) return this.stickyColumnsConfig.length > 0;
+        if (typeof this.stickyColumnsConfig === 'object' && this.stickyColumnsConfig !== null) {
+            return Object.keys(this.stickyColumnsConfig).length > 0;
+        }
+        return false;
+    }
+
+    _isCheckboxSticky() {
+        const isCheckboxRowSelect = this.options.rowSelect === 'multiple' || this.options.rowSelect === 'checkbox';
+        if (!isCheckboxRowSelect) return false;
+        const hasSticky = this._hasAnyStickyCol() ||
+            (Array.isArray(this.mainSpecs) && this.mainSpecs.some((s, i) => this._isColSticky(i, s.mainKey))) ||
+            Boolean(this.element && this.element.querySelector('th.sticky-col, td.sticky-col'));
+        return Boolean(hasSticky);
+    }
+
     _isColSticky(colIdx, key) {
         if (!this.stickyColumnsConfig) return false;
         if (this.stickyColumnsConfig === true) return colIdx === 0;
@@ -884,7 +1172,7 @@ class AdminUIUXTable {
     }
 
     _updateStickyOffsets() {
-        if (!this.stickyColumnsConfig) return;
+        if (!this.stickyColumnsConfig && !this.element.querySelector('.sticky-col')) return;
         const thead = this.element.querySelector('thead');
         const tbody = this.element.querySelector('tbody');
         if (!thead) return;
@@ -908,6 +1196,52 @@ class AdminUIUXTable {
         });
     }
 
+    _getColBreakpoint(colIdx, key) {
+        if (!this.responsiveColumnMap) return null;
+        if (this.responsiveColumnMap[String(colIdx)] !== undefined) return this.responsiveColumnMap[String(colIdx)];
+        if (this.responsiveColumnMap[colIdx] !== undefined) return this.responsiveColumnMap[colIdx];
+        if (key && this.responsiveColumnMap[key] !== undefined) return this.responsiveColumnMap[key];
+        return null;
+    }
+
+    _isColVisible(colIdx, key) {
+        const bp = this._getColBreakpoint(colIdx, key);
+        if (!bp) return true;
+        return isBreakpointVisible(bp);
+    }
+
+    _getHiddenResponsiveCols() {
+        if (!this.hasResponsiveColumns || !this.mainSpecs) return [];
+        return this.mainSpecs
+            .map((spec, colIdx) => ({ spec, colIdx }))
+            .filter(({ spec, colIdx }) => !this._isColVisible(colIdx, spec.mainKey));
+    }
+
+    _isExpandActive() {
+        return Boolean(this.isExpandable || this._getHiddenResponsiveCols().length > 0);
+    }
+
+    _bindResize() {
+        if (typeof window === 'undefined' || !this.hasResponsiveColumns) return;
+        if (this._resizeHandler) {
+            window.removeEventListener('resize', this._resizeHandler);
+        }
+        let lastWidth = window.innerWidth;
+        let resizeTimer = null;
+        this._resizeHandler = () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                if (window.innerWidth !== lastWidth) {
+                    lastWidth = window.innerWidth;
+                    this._renderThead();
+                    this.render();
+                    this._updateStickyOffsets();
+                }
+            }, 80);
+        };
+        window.addEventListener('resize', this._resizeHandler);
+    }
+
     _renderThead() {
         let thead = this.element.querySelector('thead');
         if (!thead) {
@@ -923,17 +1257,24 @@ class AdminUIUXTable {
 
         let headHtml = '<tr>';
 
-        if (this.options.rowSelect === 'multiple') {
-            headHtml += `<th style="width: 40px;" class="ps-6 lg:ps-8"><input type="checkbox" class="form-check-input table-select-all-check"></th>`;
+        const isCheckboxSticky = this._isCheckboxSticky();
+        const isCheckboxLastSticky = isCheckboxSticky && (!this.mainSpecs || !this.mainSpecs.some((s, i) => this._isColSticky(i, s.mainKey)));
+        const checkboxStickyClass = isCheckboxSticky ? `sticky-col ${isCheckboxLastSticky ? 'sticky-col-last' : ''}`.trim() : '';
+
+        if (this.options.rowSelect === 'multiple' || this.options.rowSelect === 'checkbox') {
+            const thClass = `ps-6 lg:ps-8 ${checkboxStickyClass}`.trim();
+            headHtml += `<th style="width: 40px;" class="${thClass}"><input type="checkbox" class="check align-middle table-select-all-check"></th>`;
         } else if (this.options.rowSelect === 'single') {
             headHtml += `<th style="width: 40px;" class="ps-6 lg:ps-8"></th>`;
         }
 
-        if (this.isExpandable) {
+        const isExpandActive = this._isExpandActive();
+        if (isExpandActive) {
             headHtml += `<th style="width: 44px;" class="ps-6 text-center"></th>`;
         }
 
         this.mainSpecs.forEach((spec, colIdx) => {
+            if (!this._isColVisible(colIdx, spec.mainKey)) return;
             const width = getMapVal(this.columnWidthMap, spec.mainKey, colIdx, null);
             const styleWidth = width ? `width: ${width};` : '';
             const customName = getMapVal(this.columnNamesMap, spec.mainKey, colIdx, null);
@@ -1030,8 +1371,15 @@ class AdminUIUXTable {
         }
 
         let tbodyHtml = '';
+        const isCheckboxSticky = this._isCheckboxSticky();
+        const isCheckboxLastSticky = isCheckboxSticky && (!this.mainSpecs || !this.mainSpecs.some((s, i) => this._isColSticky(i, s.mainKey)));
+        const checkboxStickyClass = isCheckboxSticky ? `sticky-col ${isCheckboxLastSticky ? 'sticky-col-last' : ''}`.trim() : '';
+
+        const isExpandActive = this._isExpandActive();
+        const visibleMainSpecs = this.mainSpecs.filter((s, i) => this._isColVisible(i, s.mainKey));
+        const colCount = visibleMainSpecs.length + (this.options.rowSelect ? 1 : 0) + (isExpandActive ? 1 : 0) + (this.effectiveActionHtml || this.isEditable ? 1 : 0);
+
         if (paginated.length === 0) {
-            const colCount = this.mainSpecs.length + (this.options.rowSelect ? 1 : 0) + (this.isExpandable ? 1 : 0) + (this.effectiveActionHtml || this.isEditable ? 1 : 0);
             tbodyHtml = `<tr><td colspan="${colCount}" class="text-center fg-secondary py-8"><i class="bi bi-search me-4 opacity-50"></i>No matching records found</td></tr>`;
         } else {
             paginated.forEach((item, itemIdx) => {
@@ -1042,21 +1390,23 @@ class AdminUIUXTable {
 
                 tbodyHtml += `<tr data-row-id="${rowId}">`;
 
-                if (this.options.rowSelect === 'multiple') {
-                    tbodyHtml += `<td style="width: 40px;" class="ps-6 lg:ps-8"><input type="checkbox" class="form-check-input row-select-check" data-id="${rowId}" ${isSelected ? 'checked' : ''}></td>`;
+                if (this.options.rowSelect === 'multiple' || this.options.rowSelect === 'checkbox') {
+                    const tdClass = `ps-6 lg:ps-8 ${checkboxStickyClass}`.trim();
+                    tbodyHtml += `<td style="width: 40px;" class="${tdClass}"><input type="checkbox" class="check align-middle row-select-check" data-id="${rowId}" ${isSelected ? 'checked' : ''}></td>`;
                 } else if (this.options.rowSelect === 'single') {
-                    tbodyHtml += `<td style="width: 40px;" class="ps-6 lg:ps-8"><input type="radio" name="${this.element.id || 'table'}-radio" class="form-check-input row-select-radio" data-id="${rowId}" ${isSelected ? 'checked' : ''}></td>`;
+                    tbodyHtml += `<td style="width: 40px;" class="ps-6 lg:ps-8"><input type="radio" name="${this.element.id || 'table'}-radio" class="check row-select-radio" data-id="${rowId}" ${isSelected ? 'checked' : ''}></td>`;
                 }
 
-                if (this.isExpandable) {
+                if (isExpandActive) {
                     tbodyHtml += `<td style="width: 44px;" class="ps-6 text-center">
-                        <button type="button" class="btn btn-sm btn-icon btn-link fg-secondary p-0 table-row-expand-btn ${isExpanded ? 'active fg-primary' : ''}" data-row-id="${rowId}" aria-label="Toggle details">
+                        <button type="button" class="btn-sm btn-icon btn-link theme-primary fg-secondary p-0 table-row-expand-btn ${isExpanded ? 'active fg-primary' : ''}" data-row-id="${rowId}" aria-label="Toggle details">
                             <i class="bi bi-chevron-${isExpanded ? 'down' : 'right'}"></i>
                         </button>
                     </td>`;
                 }
 
                 this.mainSpecs.forEach((spec, colIdx) => {
+                    if (!this._isColVisible(colIdx, spec.mainKey)) return;
                     const isSticky = this._isColSticky(colIdx, spec.mainKey);
                     const isLastSticky = isSticky && this._isLastStickyCol(colIdx, spec.mainKey);
                     const stickyClass = isSticky ? `sticky-col ${isLastSticky ? 'sticky-col-last' : ''}`.trim() : '';
@@ -1155,14 +1505,14 @@ class AdminUIUXTable {
                     if (this.isEditable) {
                         if (isEditing) {
                             tbodyHtml += `<td class="text-end pe-6 text-nowrap">
-                                <button type="button" class="btn btn-sm btn-icon btn-success fg-white table-row-save-btn me-2" data-row-id="${rowId}" title="Save changes" aria-label="Save"><i class="bi bi-check-lg"></i></button>
-                                <button type="button" class="btn btn-sm btn-icon btn-outline-secondary table-row-cancel-btn" data-row-id="${rowId}" title="Cancel" aria-label="Cancel"><i class="bi bi-x-lg"></i></button>
+                                <button type="button" class="btn-sm btn-icon btn-solid theme-success fg-white table-row-save-btn me-2" data-row-id="${rowId}" title="Save changes" aria-label="Save"><i class="bi bi-check-lg"></i></button>
+                                <button type="button" class="btn-sm btn-icon btn-outline theme-secondary table-row-cancel-btn" data-row-id="${rowId}" title="Cancel" aria-label="Cancel"><i class="bi bi-x-lg"></i></button>
                             </td>`;
                         } else {
                             const customAction = this.effectiveActionHtml ? this.effectiveActionHtml.replace(/\{(\w+)\}/g, (_, k) => item[k] !== undefined ? item[k] : (k === 'id' ? rowId : '')) : '';
                             tbodyHtml += `<td class="text-end pe-6 text-nowrap">
                                 ${customAction}
-                                <button type="button" class="btn btn-sm btn-icon btn-link fg-primary table-row-edit-btn" data-row-id="${rowId}" title="Edit row" aria-label="Edit"><i class="bi bi-pencil"></i></button>
+                                <button type="button" class="btn-sm btn-icon btn-link theme-primary fg-primary table-row-edit-btn" data-row-id="${rowId}" title="Edit row" aria-label="Edit"><i class="bi bi-pencil"></i></button>
                             </td>`;
                         }
                     } else {
@@ -1173,48 +1523,115 @@ class AdminUIUXTable {
 
                 tbodyHtml += `</tr>`;
 
-                if (this.isExpandable && isExpanded) {
-                    const totalCols = this.mainSpecs.length + (this.options.rowSelect ? 1 : 0) + (this.isExpandable ? 1 : 0) + (this.effectiveActionHtml || this.isEditable ? 1 : 0);
-                    let detailKeys = [];
-                    if (this.expandableColumnsConfig && typeof this.expandableColumnsConfig === 'object' && !Array.isArray(this.expandableColumnsConfig)) {
-                        Object.keys(this.expandableColumnsConfig).forEach(k => {
-                            const num = parseInt(k, 10);
-                            const keyName = !isNaN(num) && this.allKeys[num] ? this.allKeys[num] : k;
-                            if (keyName && !detailKeys.includes(keyName)) detailKeys.push(keyName);
-                        });
-                    } else if (Array.isArray(this.expandableColumnsConfig) && this.expandableColumnsConfig.length > 0) {
-                        this.expandableColumnsConfig.forEach(k => {
-                            const num = parseInt(k, 10);
-                            const keyName = !isNaN(num) && this.allKeys[num] ? this.allKeys[num] : k;
-                            if (keyName && !detailKeys.includes(keyName)) detailKeys.push(keyName);
-                        });
-                    } else {
-                        const shownKeys = this.mainSpecs.flatMap(s => s.isGrid ? s.cols.flatMap(c => c.keys) : (s.isGroup ? s.keys : [s.mainKey]));
-                        detailKeys = this.allKeys.filter(k => !shownKeys.includes(k) && k !== 'avatar' && k !== 'id');
-                    }
+                if (isExpandActive && isExpanded) {
+                    let detailsHtml = '<div class="row g-5">';
+                    let detailItemCount = 0;
 
-                    let detailsHtml = '<div class="row g-4 py-4 px-2">';
-                    detailKeys.forEach(k => {
-                        const val = item[k] !== undefined && item[k] !== null ? item[k] : '-';
-                        const label = (k || '').replace(/([A-Z])/g, ' $1').replace(/^./, s => s.toUpperCase());
+                    // 1. Render all responsive columns currently hidden
+                    const hiddenRespCols = this._getHiddenResponsiveCols();
+                    hiddenRespCols.forEach(({ spec, colIdx }) => {
+                        const customName = getMapVal(this.columnNamesMap, spec.mainKey, colIdx, null);
+                        let defaultLabel = '';
+                        if (spec.isGrid) {
+                            const allSpecKeys = spec.cols.flatMap(c => c.keys);
+                            defaultLabel = allSpecKeys.join(' & ');
+                        } else if (spec.isGroup) {
+                            defaultLabel = spec.keys.join(' & ');
+                        } else {
+                            defaultLabel = (spec.mainKey || '').replace(/([A-Z])/g, ' $1').replace(/^./, s => s.toUpperCase());
+                        }
+                        const label = customName || defaultLabel;
+
+                        let cellContent = '';
+                        if (spec.isGrid) {
+                            let gridInner = '<div class="row align-items-center gx-4 flex-nowrap">';
+                            spec.cols.forEach(colObj => {
+                                let inner = '';
+                                let hasImage = false;
+                                colObj.keys.forEach(k => {
+                                    const val = item[k] !== undefined ? item[k] : '';
+                                    const dataIndex = this.allKeys ? this.allKeys.indexOf(k) : -1;
+                                    const classSpec = getMapVal(this.dataClassMap, k, dataIndex);
+                                    if (isImagePath(val) || (classSpec && String(classSpec).includes('avatar'))) {
+                                        hasImage = true;
+                                    }
+                                    inner += renderCellContent(k, val, item, colIdx, dataIndex, this.dataClassMap, this.prefixMap, this.suffixMap, this.linkMap, this.progressMap, this.allKeys);
+                                });
+                                const colClass = hasImage ? 'col-auto' : 'col overflow-hidden';
+                                gridInner += `<div class="${colClass}">${inner}</div>`;
+                            });
+                            gridInner += '</div>';
+                            cellContent = gridInner;
+                        } else if (spec.isGroup) {
+                            let groupInner = '';
+                            spec.keys.forEach((k) => {
+                                const val = item[k] !== undefined ? item[k] : '';
+                                const dataIndex = this.allKeys ? this.allKeys.indexOf(k) : -1;
+                                groupInner += renderCellContent(k, val, item, colIdx, dataIndex, this.dataClassMap, this.prefixMap, this.suffixMap, this.linkMap, this.progressMap, this.allKeys);
+                            });
+                            cellContent = groupInner;
+                        } else {
+                            const val = item[spec.mainKey] !== undefined ? item[spec.mainKey] : '';
+                            const dataIndex = this.allKeys ? this.allKeys.indexOf(spec.mainKey) : -1;
+                            cellContent = renderCellContent(spec.mainKey, val, item, colIdx, dataIndex, this.dataClassMap, this.prefixMap, this.suffixMap, this.linkMap, this.progressMap, this.allKeys);
+                        }
+
+                        const plainText = cellContent ? cellContent.replace(/<[^>]+>/g, '').trim() : '';
                         detailsHtml += `
                             <div class="col-12 sm:col-6 md:col-4 lg:col-3">
-                                <div class="p-4 px-6 rounded h-100 border">
+                                <div class="fg-secondary small mb-2">${label}</div>
+                                <div class="fw-medium small text-truncate" title="${plainText}">${cellContent || '-'}</div>
+                            </div>
+                        `;
+                        detailItemCount++;
+                    });
+
+                    // 2. Extra expandable columns if configured
+                    if (this.isExpandable) {
+                        let detailKeys = [];
+                        if (this.expandableColumnsConfig && typeof this.expandableColumnsConfig === 'object' && !Array.isArray(this.expandableColumnsConfig)) {
+                            Object.keys(this.expandableColumnsConfig).forEach(k => {
+                                const num = parseInt(k, 10);
+                                const keyName = !isNaN(num) && this.allKeys[num] ? this.allKeys[num] : k;
+                                if (keyName && !detailKeys.includes(keyName)) detailKeys.push(keyName);
+                            });
+                        } else if (Array.isArray(this.expandableColumnsConfig) && this.expandableColumnsConfig.length > 0) {
+                            this.expandableColumnsConfig.forEach(k => {
+                                const num = parseInt(k, 10);
+                                const keyName = !isNaN(num) && this.allKeys[num] ? this.allKeys[num] : k;
+                                if (keyName && !detailKeys.includes(keyName)) detailKeys.push(keyName);
+                            });
+                        } else if (!this.hasResponsiveColumns) {
+                            const shownKeys = this.mainSpecs.flatMap(s => s.isGrid ? s.cols.flatMap(c => c.keys) : (s.isGroup ? s.keys : [s.mainKey]));
+                            detailKeys = this.allKeys.filter(k => !shownKeys.includes(k) && k !== 'avatar' && k !== 'id');
+                        }
+
+                        const hiddenKeys = hiddenRespCols.flatMap(({ spec }) => spec.isGrid ? spec.cols.flatMap(c => c.keys) : (spec.isGroup ? spec.keys : [spec.mainKey]));
+                        detailKeys = detailKeys.filter(k => !hiddenKeys.includes(k));
+
+                        detailKeys.forEach(k => {
+                            const val = item[k] !== undefined && item[k] !== null ? item[k] : '-';
+                            const label = (k || '').replace(/([A-Z])/g, ' $1').replace(/^./, s => s.toUpperCase());
+                            detailsHtml += `
+                                <div class="col-12 sm:col-6 md:col-4 lg:col-3">
                                     <div class="fg-secondary small mb-2">${label}</div>
                                     <div class="fw-medium small text-truncate" title="${val}">${val}</div>
                                 </div>
-                            </div>
-                        `;
-                    });
+                            `;
+                            detailItemCount++;
+                        });
+                    }
+
                     detailsHtml += '</div>';
 
-                    tbodyHtml += `<tr class="expandable-detail-row bg-light-subtle" data-parent-row-id="${rowId}"><td colspan="${totalCols}" class="p-6 ps-8 pe-8">${detailsHtml}</td></tr>`;
+                    if (detailItemCount > 0) {
+                        tbodyHtml += `<tr class="expandable-detail-row" data-parent-row-id="${rowId}"><td colspan="${colCount}" class="p-4">${detailsHtml}</td></tr>`;
+                    }
                 }
             });
 
             if (isInfinite) {
                 const limit = Math.min(this.state.currentPage * this.state.pageSize, total);
-                const colCount = this.mainSpecs.length + (this.options.rowSelect ? 1 : 0) + (this.isExpandable ? 1 : 0) + (this.effectiveActionHtml || this.isEditable ? 1 : 0);
                 if (limit < total) {
                     const loadingMsg = this.options.infiniteLoadingMessage || 'Loading more data...';
                     tbodyHtml += `<tr class="infinite-scroll-status"><td colspan="${colCount}" class="text-center fg-secondary small py-6"><div class="spinner-border spinner-border-sm fg-primary me-4" role="status"></div>${loadingMsg}</td></tr>`;
@@ -1309,6 +1726,41 @@ class AdminUIUXTable {
                         }
                     };
                     reader.readAsDataURL(this.files[0]);
+                }
+            });
+        });
+
+        tbody.querySelectorAll('.table-edit-datepicker-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                e.preventDefault();
+                const container = btn.closest('.form-adorn');
+                const input = container ? container.querySelector('input[data-bs-toggle="datepicker"], .table-edit-input') : btn.previousElementSibling;
+                if (!input) return;
+
+                const bs = (typeof window !== 'undefined' && window.bootstrap) ? window.bootstrap : null;
+                if (bs && bs.Datepicker) {
+                    try {
+                        const mode = input.getAttribute('data-bs-selection-mode') || 'single';
+                        const monthsCount = parseInt(input.getAttribute('data-bs-display-months-count') || (mode === 'multiple-ranged' ? '2' : '1'), 10);
+                        const dp = bs.Datepicker.getOrCreateInstance(input, {
+                            selectionMode: mode,
+                            displayMonthsCount: monthsCount,
+                            showOnFocus: false,
+                            toggleElement: btn
+                        });
+
+                        // If already open, hide; otherwise show
+                        if (dp._isShown) {
+                            dp.hide();
+                        } else {
+                            dp.show(btn);
+                        }
+                    } catch (err) {
+                        if (input.focus) input.focus();
+                    }
+                } else if (input.focus) {
+                    input.focus();
                 }
             });
         });
@@ -1411,8 +1863,23 @@ class AdminUIUXTable {
                     });
 
                     return keysToTest.some(k => {
-                        const itemVal = String(item[k] !== undefined ? item[k] : '').toLowerCase();
-                        return activeVals.some(v => itemVal.includes(v.toLowerCase()));
+                        const rawVal = item[k];
+                        if (Array.isArray(rawVal)) {
+                            return rawVal.some(arrVal => {
+                                const itemVal = String(arrVal !== undefined ? arrVal : '').trim().toLowerCase();
+                                return activeVals.some(fv => {
+                                    const filterVal = (typeof fv === 'object' && fv !== null ? fv.value : String(fv)).trim().toLowerCase();
+                                    const isExact = typeof fv === 'object' && fv !== null ? Boolean(fv.exact) : false;
+                                    return isExact ? itemVal === filterVal : itemVal.includes(filterVal);
+                                });
+                            });
+                        }
+                        const itemVal = String(rawVal !== undefined ? rawVal : '').trim().toLowerCase();
+                        return activeVals.some(fv => {
+                            const filterVal = (typeof fv === 'object' && fv !== null ? fv.value : String(fv)).trim().toLowerCase();
+                            const isExact = typeof fv === 'object' && fv !== null ? Boolean(fv.exact) : false;
+                            return isExact ? itemVal === filterVal : itemVal.includes(filterVal);
+                        });
                     });
                 });
             });
@@ -1567,6 +2034,9 @@ class AdminUIUXTable {
 
     destroy() {
         this.dispatch('destroy');
+        if (this._resizeHandler && typeof window !== 'undefined') {
+            window.removeEventListener('resize', this._resizeHandler);
+        }
         if (this.element) delete this.element._adminuiuxTable;
     }
 
@@ -1575,8 +2045,23 @@ class AdminUIUXTable {
         return el ? el._adminuiuxTable || null : null;
     }
 
-    static init(target = 'table[data-json-source]:not(.tree-table):not(.matrix-table):not([data-tree-table]):not([data-matrix-table]), table.data-table:not(.tree-table):not(.matrix-table), table.sticky-table:not(.tree-table):not(.matrix-table), table[data-sticky-column]:not(.tree-table):not(.matrix-table), table[data-sorting]:not(.tree-table):not(.matrix-table), table[data-pagination]:not(.tree-table):not(.matrix-table), table[data-table]:not(.tree-table):not(.matrix-table)', options = {}) {
-        const elements = typeof target === 'string' ? document.querySelectorAll(target) : [target];
+    static init(target = null, options = {}) {
+        let elements = [];
+        if (typeof target === 'string') {
+            elements = Array.from(document.querySelectorAll(target));
+        } else if (target instanceof HTMLElement) {
+            elements = [target];
+        } else if (target && target.length) {
+            elements = Array.from(target);
+        } else {
+            const defaultSelector = 'table[data-json-source], table.data-table, table.sticky-table, table[data-sticky-column], table[data-sorting], table[data-pagination], table[data-table], table[data-responsive-column], table[data-responsive-columns], table[data-responsive]';
+            const found = new Set(document.querySelectorAll(defaultSelector));
+            document.querySelectorAll('th[data-responsive-column], th[data-responsive]').forEach(th => {
+                const tbl = th.closest('table');
+                if (tbl) found.add(tbl);
+            });
+            elements = Array.from(found).filter(el => !el.classList.contains('tree-table') && !el.classList.contains('matrix-table') && !el.hasAttribute('data-tree-table') && !el.hasAttribute('data-matrix-table'));
+        }
         const instances = [];
         elements.forEach(el => {
             if (el) instances.push(new AdminUIUXTable(el, options));
@@ -1592,6 +2077,7 @@ class AdminUIUXTable {
 
 function setupStaticHTMLTable(table) {
     if (!table) return;
+    injectTableStyles();
 
     const thead = table.querySelector('thead');
     const tbody = table.querySelector('tbody');
@@ -1663,7 +2149,11 @@ function setupStaticHTMLTable(table) {
 
     // 1. Static Sorting & Icons Parity
     allThs.forEach((th, colIdx) => {
-        const hasNoSort = th.classList.contains('no-sort') || th.getAttribute('data-sorting') === 'false';
+        const hasNoSort = th.classList.contains('no-sort') ||
+            th.getAttribute('data-sorting') === 'false' ||
+            Boolean(th.querySelector('input[type="checkbox"], input[type="radio"]')) ||
+            th.classList.contains('static-expand-th') ||
+            th.classList.contains('row-select-th');
         const isSortable = !hasNoSort && (
             th.classList.contains('sortable-th') ||
             th.getAttribute('data-sorting') === 'true' ||
@@ -1743,7 +2233,19 @@ function setupStaticHTMLTable(table) {
                     return colIndices.some(idx => {
                         const cell = cells[idx];
                         const text = cell ? cell.innerText.trim().toLowerCase() : '';
-                        return activeVals.some(v => text.includes(v.toLowerCase()));
+                        return activeVals.some(fv => {
+                            const filterVal = (typeof fv === 'object' && fv !== null ? fv.value : String(fv)).trim().toLowerCase();
+                            const isExact = typeof fv === 'object' && fv !== null ? Boolean(fv.exact) : false;
+                            if (isExact) {
+                                if (text === filterVal) return true;
+                                const badges = cell ? Array.from(cell.querySelectorAll('.badge, span, div, a')) : [];
+                                for (const b of badges) {
+                                    if (b.innerText && b.innerText.trim().toLowerCase() === filterVal) return true;
+                                }
+                                return false;
+                            }
+                            return text.includes(filterVal);
+                        });
                     });
                 });
 
@@ -1865,11 +2367,22 @@ function setupStaticHTMLTable(table) {
                 return false;
             };
             const validIndices = ths.map((_, i) => isStickyIdx(i) ? i : -1).filter(i => i >= 0);
-            const maxIdx = validIndices.length > 0 ? Math.max(...validIndices) : -1;
+            const hasCheckboxRowSelect = Boolean(
+                table.getAttribute('data-row-select') === 'multiple' ||
+                table.getAttribute('data-row-selection') === 'multiple' ||
+                table.getAttribute('data-row-select') === 'checkbox' ||
+                ths[0]?.querySelector('input[type="checkbox"]') ||
+                rows[0]?.children[0]?.querySelector('input[type="checkbox"]')
+            );
+            const isCheckboxSticky = validIndices.length > 0 && hasCheckboxRowSelect;
+            const checkSticky = (idx) => isStickyIdx(idx) || (idx === 0 && isCheckboxSticky);
+
+            const allStickyIndices = ths.map((_, i) => checkSticky(i) ? i : -1).filter(i => i >= 0);
+            const maxIdx = allStickyIndices.length > 0 ? Math.max(...allStickyIndices) : -1;
 
             let currentLeft = 0;
             ths.forEach((th, idx) => {
-                if (isStickyIdx(idx)) {
+                if (checkSticky(idx)) {
                     th.classList.add('sticky-col');
                     if (idx === maxIdx) th.classList.add('sticky-col-last');
                     th.style.left = `${currentLeft}px`;
@@ -1886,6 +2399,189 @@ function setupStaticHTMLTable(table) {
             });
         }
     }
+
+    // 5. Static Responsive Columns Parity
+    const respColAttr = table.getAttribute('data-responsive-column') || table.getAttribute('data-responsive-columns') || table.getAttribute('data-responsive');
+    const respColMap = parseConfigMap(respColAttr);
+
+    allThs.forEach((th, idx) => {
+        const bp = th.getAttribute('data-responsive-column') || th.getAttribute('data-responsive') || th.getAttribute('data-breakpoint');
+        if (bp) {
+            const hasCheckboxCol = allThs[0] && (allThs[0].querySelector('input[type="checkbox"], input[type="radio"]') || allThs[0].classList.contains('row-select-th'));
+            const dataIdx = hasCheckboxCol ? idx - 1 : idx;
+            if (dataIdx >= 0 && respColMap[String(dataIdx)] === undefined) {
+                respColMap[String(dataIdx)] = bp.trim();
+            }
+        }
+    });
+
+    if (Object.keys(respColMap).length > 0 && thead && tbody) {
+        const hasCheckboxCol = allThs[0] && (allThs[0].querySelector('input[type="checkbox"], input[type="radio"]') || allThs[0].classList.contains('row-select-th'));
+        const colOffset = hasCheckboxCol ? 1 : 0;
+
+        const applyStaticResponsiveColumns = () => {
+            const width = typeof window !== 'undefined' ? window.innerWidth : 1920;
+            const rows = Array.from(tbody.querySelectorAll('tr:not(.expandable-detail-row)'));
+            const hiddenDataIndices = [];
+
+            Object.keys(respColMap).forEach(key => {
+                const num = parseInt(key, 10);
+                if (!isNaN(num)) {
+                    const bp = respColMap[key];
+                    if (!isBreakpointVisible(bp, width)) {
+                        hiddenDataIndices.push(num);
+                    }
+                }
+            });
+
+            const isExpandActive = hiddenDataIndices.length > 0;
+
+            let expandTh = thead.querySelector('th.static-expand-th');
+            if (isExpandActive) {
+                if (!expandTh) {
+                    expandTh = document.createElement('th');
+                    expandTh.className = 'static-expand-th ps-6 text-center';
+                    expandTh.style.width = '44px';
+                    const firstTr = thead.querySelector('tr');
+                    if (firstTr) {
+                        if (hasCheckboxCol && firstTr.children.length > 1) {
+                            firstTr.insertBefore(expandTh, firstTr.children[1]);
+                        } else {
+                            firstTr.insertBefore(expandTh, firstTr.firstElementChild);
+                        }
+                    }
+                }
+                expandTh.style.display = '';
+            } else if (expandTh) {
+                expandTh.style.display = 'none';
+            }
+
+            allThs.forEach((th, thIdx) => {
+                if (th === expandTh) return;
+                const dataIdx = thIdx - colOffset;
+                if (dataIdx >= 0 && respColMap[String(dataIdx)] !== undefined) {
+                    const isHidden = hiddenDataIndices.includes(dataIdx);
+                    th.style.display = isHidden ? 'none' : '';
+                }
+            });
+
+            rows.forEach((tr, rowIdx) => {
+                let expandTd = tr.querySelector('td.static-expand-td');
+                const rowId = tr.getAttribute('data-row-id') || `static-row-${rowIdx}`;
+                tr.setAttribute('data-row-id', rowId);
+
+                if (isExpandActive) {
+                    if (!expandTd) {
+                        expandTd = document.createElement('td');
+                        expandTd.className = 'static-expand-td ps-6 text-center';
+                        expandTd.style.width = '44px';
+                        expandTd.innerHTML = `
+                            <button type="button" class="btn-sm btn-icon btn-link theme-primary fg-secondary p-0 table-row-expand-btn" data-row-id="${rowId}" aria-label="Toggle details">
+                                <i class="bi bi-chevron-right"></i>
+                            </button>
+                        `;
+                        if (hasCheckboxCol && tr.children.length > 1) {
+                            tr.insertBefore(expandTd, tr.children[1]);
+                        } else {
+                            tr.insertBefore(expandTd, tr.firstElementChild);
+                        }
+
+                        expandTd.querySelector('.table-row-expand-btn').addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            const btn = e.currentTarget;
+                            const icon = btn.querySelector('i');
+                            let detailRow = tbody.querySelector(`tr.expandable-detail-row[data-parent-row-id="${rowId}"]`);
+                            if (detailRow) {
+                                detailRow.remove();
+                                btn.classList.remove('active', 'fg-primary');
+                                if (icon) icon.className = 'bi bi-chevron-right';
+                            } else {
+                                btn.classList.add('active', 'fg-primary');
+                                if (icon) icon.className = 'bi bi-chevron-down';
+                                const visibleCells = Array.from(tr.children).filter(c => c.style.display !== 'none');
+                                let detailsHtml = '<div class="row g-5">';
+                                hiddenDataIndices.forEach(idx => {
+                                    const headerTh = allThs[idx + colOffset];
+                                    const label = headerTh ? headerTh.innerText.replace(/[\r\n]+/g, ' ').trim() : `Column ${idx}`;
+                                    const cell = (dataCells && dataCells[idx + colOffset]) ? dataCells[idx + colOffset] : tr.children[hasCheckboxCol ? idx + 2 : idx + 1];
+                                    const cellHtml = cell ? cell.innerHTML : '-';
+                                    const plainText = cell ? cell.innerText.trim() : '';
+                                    detailsHtml += `
+                                        <div class="col-12 sm:col-6 md:col-4 lg:col-3">
+                                            <div class="fg-secondary small mb-2">${label}</div>
+                                            <div class="fw-medium small text-truncate" title="${plainText}">${cellHtml}</div>
+                                        </div>
+                                    `;
+                                });
+                                detailsHtml += '</div>';
+                                const newTr = document.createElement('tr');
+                                newTr.className = 'expandable-detail-row';
+                                newTr.setAttribute('data-parent-row-id', rowId);
+                                newTr.innerHTML = `<td colspan="${visibleCells.length}" class="p-4">${detailsHtml}</td>`;
+                                tr.after(newTr);
+                            }
+                        });
+                    }
+                    expandTd.style.display = '';
+                } else if (expandTd) {
+                    expandTd.style.display = 'none';
+                    const detailRow = tbody.querySelector(`tr.expandable-detail-row[data-parent-row-id="${rowId}"]`);
+                    if (detailRow) detailRow.remove();
+                }
+
+                const dataCells = Array.from(tr.children).filter(c => c !== expandTd);
+                dataCells.forEach((td, cellIdx) => {
+                    const dataIdx = cellIdx - colOffset;
+                    if (dataIdx >= 0 && respColMap[String(dataIdx)] !== undefined) {
+                        const isHidden = hiddenDataIndices.includes(dataIdx);
+                        td.style.display = isHidden ? 'none' : '';
+                    }
+                });
+            });
+        };
+
+        applyStaticResponsiveColumns();
+        window.addEventListener('resize', applyStaticResponsiveColumns);
+    }
+
+    // 6. Static Row Selection & Toolbar Parity
+    const selectAllCheck = thead ? thead.querySelector('.table-select-all-check, input[type="checkbox"]') : null;
+    const onRowSelectSelector = table.getAttribute('data-on-row-select');
+    const onRowSelectCheckedSelector = table.getAttribute('data-on-row-select-checked');
+
+    if (thead && tbody) {
+        const updateSelectionCount = () => {
+            const checkedBoxes = tbody.querySelectorAll('tr:not(.expandable-detail-row) input[type="checkbox"]:checked');
+            const count = checkedBoxes.length;
+            if (onRowSelectCheckedSelector) {
+                const el = document.querySelector(onRowSelectCheckedSelector);
+                if (el) el.textContent = String(count);
+            }
+            if (onRowSelectSelector) {
+                const toolbar = document.querySelector(onRowSelectSelector);
+                if (toolbar) {
+                    if (count > 0) toolbar.classList.remove('d-none');
+                    else toolbar.classList.add('d-none');
+                }
+            }
+        };
+
+        if (selectAllCheck) {
+            selectAllCheck.addEventListener('change', (e) => {
+                const isChecked = e.target.checked;
+                tbody.querySelectorAll('tr:not(.expandable-detail-row) input[type="checkbox"]').forEach(cb => {
+                    cb.checked = isChecked;
+                });
+                updateSelectionCount();
+            });
+        }
+
+        tbody.addEventListener('change', (e) => {
+            if (e.target && e.target.matches('input[type="checkbox"]')) {
+                updateSelectionCount();
+            }
+        });
+    }
 }
 
 function initDataTable(target, configOptions = {}) {
@@ -1901,6 +2597,7 @@ function initDataTable(target, configOptions = {}) {
 
 class AdminUIUXMatrixTable {
     constructor(element, config = {}) {
+        injectTableStyles();
         this.element = typeof element === 'string' ? document.querySelector(element) : element;
         if (!this.element) return;
 
@@ -1999,11 +2696,11 @@ class AdminUIUXMatrixTable {
                     if (isCurrentlyCollapsed) {
                         this.expandAll();
                         btn.setAttribute('data-collapsed', 'false');
-                        btn.innerHTML = '<i class="bi bi-arrows-collapse me-2"></i>Collapse Groups';
+                        btn.innerHTML = '<i class="bi bi-arrows-collapse me-1"></i>Collapse Groups';
                     } else {
                         this.collapseAll();
                         btn.setAttribute('data-collapsed', 'true');
-                        btn.innerHTML = '<i class="bi bi-arrows-expand me-2"></i>Expand Groups';
+                        btn.innerHTML = '<i class="bi bi-arrows-expand me-1"></i>Expand Groups';
                     }
                 });
             });
@@ -2114,6 +2811,7 @@ class AdminUIUXMatrixTable {
 
 class AdminUIUXTreeTable {
     constructor(element, config = {}) {
+        injectTableStyles();
         this.element = typeof element === 'string' ? document.querySelector(element) : element;
         if (!this.element) return;
 
@@ -2155,11 +2853,23 @@ class AdminUIUXTreeTable {
             this.loadData();
         } else {
             this._renderStaticHead();
+            this._markHasChildNodes();
             this._bindEvents();
             if (this.config.initiallyCollapsed) {
                 this.collapseAll();
             }
         }
+    }
+
+    _markHasChildNodes() {
+        const rows = this.element.querySelectorAll('tbody tr[data-node-id]');
+        rows.forEach(r => {
+            const nodeId = r.getAttribute('data-node-id');
+            if (nodeId) {
+                const hasChild = !!this.element.querySelector(`tbody tr[data-node-parent="${nodeId}"]`);
+                r.classList.toggle('tree-node-haschild', hasChild);
+            }
+        });
     }
 
     async loadData() {
@@ -2184,6 +2894,7 @@ class AdminUIUXTreeTable {
     render() {
         this._renderHead();
         this._renderBody();
+        this._markHasChildNodes();
         this._bindEvents();
         if (this.config.initiallyCollapsed) {
             this.collapseAll();
@@ -2276,8 +2987,9 @@ class AdminUIUXTreeTable {
         flattened.forEach(({ node, depth, hasChildren }) => {
             const id = String(node[nodeKey]);
             const parentId = node[parentKey] ? String(node[parentKey]) : '';
+            const hasChildClass = hasChildren ? ' tree-node-haschild' : '';
 
-            tbodyHtml += `<tr data-node-id="${id}" data-node-parent="${parentId}">`;
+            tbodyHtml += `<tr data-node-id="${id}" data-node-parent="${parentId}" class="${hasChildClass}">`;
 
             keys.forEach((key, colIdx) => {
                 const rawVal = node[key] !== undefined ? node[key] : '';
@@ -2296,7 +3008,7 @@ class AdminUIUXTreeTable {
                     let iconHtml = '';
 
                     if (hasChildren) {
-                        toggleHtml = `<button type="button" class="btn btn-sm btn-link text-decoration-none fg-body p-0 me-4 tree-toggle-btn" aria-label="Toggle ${rawVal}"><i class="bi bi-chevron-down tree-toggle-icon"></i></button>`;
+                        toggleHtml = `<button type="button" class="btn-sm btn-icon btn-link theme-primary text-decoration-none fg-body p-0 me-4 tree-toggle-btn" aria-label="Toggle ${rawVal}"><i class="bi bi-chevron-down tree-toggle-icon"></i></button>`;
                         iconHtml = `<i class="bi bi-folder2-open fg-warning me-4"></i>`;
                     } else {
                         toggleHtml = `<span class="d-inline-block" style="width: 20px;"></span>`;
@@ -2338,11 +3050,11 @@ class AdminUIUXTreeTable {
                     if (isCurrentlyCollapsed) {
                         this.expandAll();
                         btn.setAttribute('data-collapsed', 'false');
-                        btn.innerHTML = '<i class="bi bi-arrows-collapse me-2"></i>Collapse All';
+                        btn.innerHTML = '<i class="bi bi-arrows-collapse me-1"></i>Collapse All';
                     } else {
                         this.collapseAll();
                         btn.setAttribute('data-collapsed', 'true');
-                        btn.innerHTML = '<i class="bi bi-arrows-expand me-2"></i>Expand All';
+                        btn.innerHTML = '<i class="bi bi-arrows-expand me-1"></i>Expand All';
                     }
                 });
             });
@@ -2355,38 +3067,53 @@ class AdminUIUXTreeTable {
         }
     }
 
-    toggleNode(nodeId) {
-        const parentRow = this.element.querySelector(`tr[data-node-id="${nodeId}"]`);
-        if (!parentRow) return;
-
-        const isCollapsed = parentRow.classList.toggle('collapsed');
-        const icon = parentRow.querySelector('.tree-toggle-icon, .tree-toggle-btn i');
+    _updateNodeVisualState(row, isCollapsed) {
+        if (!row) return;
+        row.classList.toggle('collapsed', isCollapsed);
+        const icon = row.querySelector('.tree-toggle-icon, .tree-toggle-btn i');
         if (icon) {
             icon.classList.toggle('bi-chevron-down', !isCollapsed);
             icon.classList.toggle('bi-chevron-right', isCollapsed);
         }
-        const folderIcon = parentRow.querySelector('.bi-folder2-open, .bi-folder');
+        const folderIcon = row.querySelector('.bi-folder2-open, .bi-folder');
         if (folderIcon) {
             folderIcon.classList.toggle('bi-folder', isCollapsed);
             folderIcon.classList.toggle('bi-folder2-open', !isCollapsed);
         }
+    }
 
-        const childRows = this.element.querySelectorAll(`tr[data-node-parent="${nodeId}"]`);
-        childRows.forEach(child => {
-            child.style.display = isCollapsed ? 'none' : '';
-            if (isCollapsed) {
-                const childId = child.getAttribute('data-node-id');
-                if (childId) this._hideDescendants(childId);
-            }
-        });
+    toggleNode(nodeId) {
+        const parentRow = this.element.querySelector(`tr[data-node-id="${nodeId}"]`);
+        if (!parentRow) return;
+
+        const isCollapsed = !parentRow.classList.contains('collapsed');
+        this._updateNodeVisualState(parentRow, isCollapsed);
+
+        if (isCollapsed) {
+            this._hideDescendants(nodeId);
+        } else {
+            this._showChildren(nodeId);
+        }
     }
 
     _hideDescendants(nodeId) {
         const children = this.element.querySelectorAll(`tr[data-node-parent="${nodeId}"]`);
         children.forEach(child => {
             child.style.display = 'none';
+            this._updateNodeVisualState(child, true);
             const childId = child.getAttribute('data-node-id');
             if (childId) this._hideDescendants(childId);
+        });
+    }
+
+    _showChildren(nodeId) {
+        const children = this.element.querySelectorAll(`tr[data-node-parent="${nodeId}"]`);
+        children.forEach(child => {
+            child.style.display = '';
+            const childId = child.getAttribute('data-node-id');
+            if (childId && !child.classList.contains('collapsed')) {
+                this._showChildren(childId);
+            }
         });
     }
 
@@ -2495,8 +3222,12 @@ if (typeof window !== 'undefined') {
     window.AdminUIUXTreeTable = AdminUIUXTreeTable;
     window.initDataTable = initDataTable;
     window.setupStaticHTMLTable = setupStaticHTMLTable;
+    window.injectTableStyles = injectTableStyles;
+    window.BREAKPOINT_WIDTHS = BREAKPOINT_WIDTHS;
+    window.isBreakpointVisible = isBreakpointVisible;
 
     const autoInitAll = () => {
+        injectTableStyles();
         AdminUIUXTreeTable.init();
         AdminUIUXMatrixTable.init();
         AdminUIUXTable.init();
@@ -2515,10 +3246,13 @@ export {
     AdminUIUXTreeTable,
     initDataTable,
     setupStaticHTMLTable,
+    injectTableStyles,
     DEFAULT_TABLE_OPTIONS,
     MATRIX_DEFAULTS,
     TREE_DEFAULTS,
-    parseConfigMap
+    parseConfigMap,
+    BREAKPOINT_WIDTHS,
+    isBreakpointVisible
 };
 
 export default AdminUIUXTable;
