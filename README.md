@@ -1,21 +1,11 @@
 # @adminuiux/table
-
-<p align="center">
-  <img src="dynamic-table-engine.png" alt="AdminUIUX best dynamic table engine JS" width="100%">
-</p>
-
+![Dynamic Table Engine Preview](dynamic-table.png)
 > Advanced, zero-dependency declarative dynamic JSON, static HTML, matrix, pivot summary, and hierarchical tree table management engine with sorting, pagination, search, sticky headers, inline editing, and infinite scrolling.
 
 [![npm version](https://img.shields.io/npm/v/@adminuiux/table.svg?style=flat-square)](https://www.npmjs.com/package/@adminuiux/table)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 
 🔗 **Live Demo & Interactive Preview:** [https://adminuiux.com/plugin-preview/dynamic-table-engine-plugin-preview.html](https://adminuiux.com/plugin-preview/dynamic-table-engine-plugin-preview.html)
-
----
-
-![Dynamic Table Engine Preview](dynamic-table.png)
-
----
 
 ## ✨ Features
 
