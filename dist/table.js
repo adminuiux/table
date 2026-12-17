@@ -147,19 +147,9 @@ table.table.sticky-table > thead tr > th.sticky-col, table.data-table.sticky-tab
   position: sticky;
   background-color: var(--table-bg);
   z-index: 5;
+  border-right: 1px solid var(--border-color);
 }
-
-table.table.sticky-table > thead.sticky-top tr th.sticky-col-last:before, table.data-table.sticky-table > thead.sticky-top tr th.sticky-col-last:before,
-table.table.sticky-table > thead tr > th.sticky-col-last:before, table.data-table.sticky-table > thead tr > th.sticky-col-last:before {
-  content: "";
-  top: 0;
-  right: -10px;
-  height: 100%;
-  width: 10px;
-  position: absolute;
-  background-image: linear-gradient(to right, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0));
-}
-
+  
 table.table.sticky-table > thead.sticky-top tr th:last-child::after, table.data-table.sticky-table > thead.sticky-top tr th:last-child::after {
   right: 0px;
 }
@@ -172,17 +162,7 @@ table.data-table.sticky-table > tbody > tr > td.sticky-col, table.data-table.sti
   background-color: light-dark(rgba(255, 255, 255, 0.65), rgba(33, 37, 41, 0.75)) !important;
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-}
-
-table.table.sticky-table > tbody > tr > td.sticky-col-last:before, table.table.sticky-table > tbody > tr > th.sticky-col-last:before,
-table.data-table.sticky-table > tbody > tr > td.sticky-col-last:before, table.data-table.sticky-table > tbody > tr > th.sticky-col-last:before {
-  content: "";
-  top: 0;
-  right: -10px;
-  height: 100%;
-  width: 10px;
-  position: absolute;
-  background-image: linear-gradient(to right, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0));
+  border-right: 1px solid var(--border-color);
 }
 
 table.table.table-borderless td, table.table.table-borderless th,
@@ -791,7 +771,7 @@ function renderEditableField(key, val, item, editableSpec, classSpec, dataIndex)
         const hasImg = val && isImagePath(val);
         const coverClass = hasImg ? 'cover-image' : '';
         const innerContent = hasImg
-            ? `<input type="file" accept="image/*" class="d-none table-edit-file" data-key="${key}"><img src="${val}" alt="Avatar" class="rounded"><i class="bi bi-camera-fill small position-absolute top-50 start-50 translate-middle p-2 rounded avatar avatar-sm bg-light"></i>`
+            ? `<input type="file" accept="image/*" class="d-none table-edit-file" data-key="${key}"><img src="${val}" alt="Avatar" class="rounded"><i class="bi bi-camera-fill small position-absolute top-50 start-50 translate-middle p-2 rounded-circle avatar avatar-sm bg-primary"></i>`
             : `<input type="file" accept="image/*" class="d-none table-edit-file" data-key="${key}"><i class="bi bi-person fs-xl"></i>`;
         return `
         <div class="avatar ${avatarSize} rounded-circle bg-primary bg-10 fg-primary border border-2 border-white shadow-sm ${coverClass} cursor-pointer position-relative"${itemKeyAttr} onclick="this.querySelector('input').click()" title="Click to upload/change avatar" style="${hasImg ? `background-image:url(${val})` : ''}">
@@ -3031,12 +3011,12 @@ class AdminUIUXTreeTable {
 
                     if (hasChildren) {
                         toggleHtml = `<button type="button" class="btn-sm btn-icon btn-link theme-primary text-decoration-none fg-body p-0 me-4 tree-toggle-btn" aria-label="Toggle ${rawVal}"><i class="bi bi-chevron-down tree-toggle-icon"></i></button>`;
-                        iconHtml = `<i class="bi bi-folder2-open fg-warning me-4"></i>`;
+                        iconHtml = `<i class="bi bi-folder2-open fg-warning me-2"></i>`;
                     } else {
                         toggleHtml = `<span class="d-inline-block" style="width: 20px;"></span>`;
                         const isFolder = node.type === 'Folder' || node.type === 'Directory';
                         const fileIcon = isFolder ? 'bi-folder fg-warning' : (node.department ? 'bi-person-circle fg-secondary' : 'bi-file-earmark-text fg-secondary');
-                        iconHtml = `<i class="bi ${fileIcon} me-4"></i>`;
+                        iconHtml = `<i class="bi ${fileIcon} me-2"></i>`;
                     }
 
                     const textContent = cellClass ? `<span class="${cellClass}">${prefix}${rawVal}${suffix}</span>` : `${prefix}${rawVal}${suffix}`;
